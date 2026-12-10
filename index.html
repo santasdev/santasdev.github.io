@@ -3,94 +3,621 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b10">
-  <link rel="icon" href="./santa-mark.svg" type="image/svg+xml">
-  <meta name="description" content="Santa — Web developer and Discord bot builder. I create modern digital experiences and useful community tools.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0F0D1A">
+  <meta name="description" content="Santa — web developer and Discord bot builder. Websites and community bots, built to be used.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFB54A'/%3E%3Cpath d='M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5' fill='none' stroke='%230F0D1A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Santa — Web Developer & Discord Bot Builder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cairo:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>document.documentElement.classList.add('js')</script>
   <style>
-    :root{color-scheme:dark;--bg:#090b10;--panel:#10131a;--panel2:#141820;--line:rgba(235,240,255,.105);--muted:#9a9eaa;--text:#f1f2f5;--lime:#c8f169;--cyan:#75e6d1;--display:'Space Grotesk',sans-serif;--mono:'DM Mono',monospace}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--arabic);font-size:15px;line-height:1.8}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");z-index:10}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}.mono,.eyebrow,.nav-links,.project-type,.availability,.footer-meta{font-family:var(--mono);letter-spacing:.04em}.topbar{height:76px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,11,16,.84);backdrop-filter:blur(18px);z-index:20}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:19px;direction:ltr}.brand-mark{width:31px;height:31px;border-radius:9px;background:var(--lime);color:#10130a;display:grid;place-items:center;font-size:17px}.nav-links{display:flex;gap:32px;color:#c3c6cf;font-size:12px;direction:ltr}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--lime)}.nav-actions{display:flex;align-items:center;gap:13px;direction:ltr}.lang-btn{background:none;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;font:12px var(--mono)}.lang-btn:hover{color:var(--text);border-color:#ffffff55}.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:22px}.hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;padding-block:72px 85px;position:relative}.hero-copy{position:relative;z-index:1}.availability{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);padding:6px 12px 6px 15px;border-radius:30px;font-size:11px;color:#ced1da;direction:ltr}.dot{height:7px;width:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 13px #c8f16988}.hero h1{font-size:clamp(47px,6vw,76px);line-height:1.2;letter-spacing:-.06em;margin:27px 0 18px;font-weight:700}.hero h1 span{color:var(--lime)}.hero-desc{font-size:17px;color:#aeb2bd;max-width:520px;margin:0 0 29px;line-height:1.95}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{padding:11px 18px;border-radius:9px;border:1px solid var(--line);font-size:13px;font-weight:600;transition:transform .2s,border-color .2s;display:inline-flex;align-items:center;gap:9px}.btn:hover{transform:translateY(-2px);border-color:#ffffff55}.btn-primary{background:var(--lime);color:#12170a;border-color:var(--lime)}.btn-primary:hover{background:#d8ff82}.btn-arrow{font-family:var(--mono);font-size:15px;direction:ltr}.hero-note{margin-top:35px;color:#797e8b;font-size:12px}.hero-note span{font-family:var(--mono);color:#c3c6cf;direction:ltr;display:inline-block}.hero-visual{position:relative;direction:ltr;min-height:430px;display:grid;place-items:center}.orb-glow{position:absolute;width:340px;height:340px;background:radial-gradient(circle,#c8f16918 0%,#75e6d10d 40%,transparent 72%);filter:blur(16px)}.orbit{position:absolute;border:1px solid #ffffff11;border-radius:50%;width:390px;height:390px;transform:rotate(-26deg)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff0e;border-radius:50%;inset:27px;transform:rotate(56deg)}.orbit:after{inset:65px;transform:rotate(-88deg)}.planet{position:relative;width:245px;height:245px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#4d5547 0,#292d27 20%,#151914 58%,#0b0e0c 80%);box-shadow:inset -22px -16px 44px #000a,inset 8px 6px 24px #c8f16925,0 0 60px #c8f16918;display:grid;place-items:center;overflow:hidden}.planet:before{content:"";position:absolute;width:300px;height:71px;border:13px solid #c8f169a1;border-left-color:#75e6d17d;border-right-color:#c8f16929;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 24px #c8f1693a}.planet:after{content:"";position:absolute;width:300px;height:71px;border:2px solid #ffffff99;border-radius:50%;transform:rotate(-25deg);filter:blur(1px)}.planet-core{position:relative;z-index:1;font:700 78px var(--display);letter-spacing:-.1em;color:#f5f6eb;text-shadow:0 4px 25px #c8f16955}.float-card{position:absolute;border:1px solid var(--line);background:#11151ddd;backdrop-filter:blur(12px);padding:11px 14px;border-radius:10px;box-shadow:0 16px 48px #0004}.float-card .small{font:10px var(--mono);color:#818694}.float-card .value{font:14px var(--display);color:#ebedf2;margin-top:3px}.card-code{top:66px;left:2px}.card-discord{bottom:64px;right:-8px}.card-discord .value{color:var(--lime)}.spark{position:absolute;color:var(--lime);font-size:18px}.spark.s1{top:48px;right:50px}.spark.s2{bottom:72px;left:34px;color:var(--cyan)}.section{padding-block:100px;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:42px}.eyebrow{font-size:11px;color:var(--lime);text-transform:uppercase;direction:ltr}.section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1.3;margin:12px 0 0}.section-intro{max-width:420px;color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}.about-copy{font-size:17px;color:#bdc1cc;max-width:500px}.about-copy strong{color:#f0f1f3;font-weight:600}.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-right:1px solid var(--line)}.stat{padding:20px 22px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}.stat-num{font:500 30px var(--display);color:var(--lime);direction:ltr;display:inline-block}.stat-label{font-size:12px;color:var(--muted);margin-top:5px}.projects{background:linear-gradient(180deg,transparent,#10131a66 44%,transparent)}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#141820,#0e1117);overflow:hidden;transition:transform .25s,border-color .25s}.project:hover{transform:translateY(-4px);border-color:#c8f16955}.project-preview{height:210px;background:#10141a;position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.project-preview:before{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff12;border-radius:50%}.project-preview:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff0e;border-radius:50%}.preview-a{background:radial-gradient(ellipse at 50% 100%,#c8f1691b,transparent 65%),#10141a}.preview-b{background:radial-gradient(ellipse at 60% 20%,#75e6d119,transparent 60%),#10141a}.preview-c{background:radial-gradient(ellipse at 30% 85%,#8275e61a,transparent 60%),#10141a}.preview-d{background:radial-gradient(ellipse at 75% 75%,#ed9c5b17,transparent 60%),#10141a}.preview-window{width:62%;height:124px;border:1px solid #ffffff26;background:#11151ed9;border-radius:10px;position:relative;z-index:1;padding:13px;box-shadow:0 14px 40px #0005}.window-top{height:6px;width:54px;border-radius:4px;background:#ffffff20;margin-bottom:15px}.window-line{height:5px;background:#ffffff15;width:78%;border-radius:4px;margin:8px 0}.window-line.short{width:48%}.window-block{display:inline-block;width:39px;height:26px;border-radius:5px;background:#c8f16924;margin:8px 7px 0 0}.window-block.alt{background:#75e6d129}.bot-window{width:58%;min-height:134px;border-radius:9px;background:#171b24;border:1px solid #ffffff1e;z-index:1;padding:12px 14px;box-shadow:0 16px 42px #0005}.bot-line{font:10px var(--mono);color:#999faa;border-bottom:1px solid #ffffff0c;padding:5px 0}.bot-line b{color:var(--lime);font-weight:500}.bot-line:last-child{border:0}.project-body{padding:19px 21px 21px}.project-type{font-size:10px;color:var(--lime);text-transform:uppercase;direction:ltr;display:inline-block}.project h3{font-size:20px;margin:7px 0 6px}.project p{color:var(--muted);font-size:13px;margin:0 0 15px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font:10px var(--mono);color:#b9bdc8;border:1px solid var(--line);border-radius:5px;padding:3px 8px;direction:ltr}.work-note{margin-top:18px;font-size:11px;color:#848a98}.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.skill{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:17px}.skill-icon{font:18px var(--mono);color:var(--lime);height:30px}.skill h3{font:600 15px var(--display);direction:ltr;text-align:right;margin:7px 0 4px}.skill p{font-size:11px;color:var(--muted);margin:0}.contact{padding-bottom:108px}.contact-box{border:1px solid #c8f16942;border-radius:16px;padding:50px;background:radial-gradient(ellipse at 90% 10%,#c8f16913,transparent 48%),#10131a;display:flex;justify-content:space-between;align-items:center;gap:40px}.contact-box h2{margin-top:10px}.contact-box p{color:var(--muted);max-width:450px;margin-bottom:0}.contact-box .btn{white-space:nowrap}.footer{border-top:1px solid var(--line);padding:24px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-note{color:#797e8b;font-size:11px}.footer-meta{font-size:10px;color:#666c79;direction:ltr}
-    body{font-family:var(--display)}.hero-desc,.section-intro,.about-copy,.project p,.skill p,.contact-box p{font-family:var(--display)}.hero h1{letter-spacing:-.06em}.skill h3{text-align:left}
-    .hero-visual{perspective:1000px;transform-style:preserve-3d;--mx:0deg;--my:0deg;--scroll:0px}.planet{transform:rotateX(var(--my)) rotateY(var(--mx)) translateY(var(--scroll));transform-style:preserve-3d;transition:transform .18s ease-out}.orbit{transform:rotate(-26deg) rotateY(var(--mx)) translateY(calc(var(--scroll)*-.35));transform-style:preserve-3d;animation:orbit-drift 18s linear infinite}.planet:before{animation:ring-spin 14s linear infinite}.planet-core{transform:translateZ(28px)}.float-card{transform:translateZ(55px)}.card-code{animation:float-a 6s ease-in-out infinite}.card-discord{animation:float-b 7s ease-in-out infinite}.spark{animation:twinkle 3s ease-in-out infinite alternate}.shape{position:absolute;z-index:0;transform-style:preserve-3d;pointer-events:none}.shape-cube{width:44px;height:44px;top:16%;right:11%;background:linear-gradient(135deg,#c8f169aa,#c8f16911);border:1px solid #d7ff8d88;box-shadow:0 0 30px #c8f16922;transform:rotateX(58deg) rotateY(42deg) translateY(var(--scroll));animation:cube-turn 12s linear infinite}.shape-cube:before,.shape-cube:after{content:"";position:absolute;inset:8px;border:1px solid #eaffbd55;transform:translateZ(18px)}.shape-cube:after{transform:rotateY(90deg) translateZ(18px)}.shape-torus{width:59px;height:59px;left:9%;top:28%;border:9px solid #75e6d179;border-radius:50%;box-shadow:inset 0 0 13px #75e6d122,0 0 20px #75e6d12a;transform:rotateX(64deg) rotateY(-27deg) translateY(calc(var(--scroll)*-.5));animation:torus-float 8s ease-in-out infinite}.shape-diamond{width:25px;height:25px;left:17%;bottom:18%;border:1px solid #e7aaff88;background:linear-gradient(135deg,#bd84ff55,#bd84ff05);transform:rotateX(58deg) rotateZ(45deg) translateY(calc(var(--scroll)*.28));animation:diamond-float 5s ease-in-out infinite}.shape-orb{width:13px;height:13px;right:17%;bottom:23%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#75e6d1 38%,#32655f);box-shadow:0 0 24px #75e6d199;transform:translateY(calc(var(--scroll)*-.22));animation:orb-bob 4s ease-in-out infinite}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}@keyframes orbit-drift{to{rotate:1 0 0 360deg}}@keyframes ring-spin{to{transform:rotate(335deg)}}@keyframes cube-turn{to{transform:rotateX(418deg) rotateY(402deg) translateY(var(--scroll))}}@keyframes torus-float{50%{margin-top:-16px;filter:brightness(1.3)}}@keyframes diamond-float{50%{translate:0 -14px;rotate:30deg}}@keyframes orb-bob{50%{translate:0 -18px}}@keyframes float-a{50%{translate:0 -10px}}@keyframes float-b{50%{translate:0 10px}}@keyframes twinkle{to{opacity:.3;transform:scale(.7) rotate(30deg)}}
-    /* Cinematic developer hero */
-    .hero{width:100%;max-width:none;min-height:calc(100svh - 76px);padding:74px max(6vw,calc((100vw - 1120px)/2)) 78px;display:block;overflow:hidden;background:radial-gradient(ellipse at 73% 40%,#075b701f 0,transparent 40%),radial-gradient(ellipse at 62% 84%,#8f50d318 0,transparent 30%),linear-gradient(180deg,#09131b 0%,#090b10 74%);isolation:isolate}
-    .hero:before,.hero:after{content:"";position:absolute;left:0;right:0;height:1px;z-index:1;pointer-events:none}.hero:before{top:24%;background:linear-gradient(90deg,transparent,#51eaffaa 20%,#51eaff 51%,#51eaff66 79%,transparent);box-shadow:0 0 11px #38dfff,0 0 40px #38dfff88;animation:beam-breathe 5s ease-in-out infinite}.hero:after{top:37%;background:linear-gradient(90deg,transparent,#ff4ba966 23%,#ff4ba9 63%,#ff4ba966 86%,transparent);box-shadow:0 0 14px #ff4ba9aa;transform:rotate(1deg);transform-origin:left;animation:beam-shift 9s ease-in-out infinite alternate}
-    .hero-copy{max-width:650px;padding-top:9px;z-index:4}.availability{border-color:#ffffff1c;background:#080b10aa}.hero-title{font:700 clamp(70px,10.5vw,145px)/.78 var(--display);letter-spacing:-.09em;margin:42px 0 30px;position:relative;z-index:4;display:grid;gap:13px;text-transform:none}.hero-title span{display:block}.title-solid{color:#f4f6f8;text-shadow:0 4px 40px #ffffff17}.title-solid .accent-dot{display:inline;color:#c8f169;text-shadow:0 0 25px #c8f169aa}.title-outline{color:transparent;-webkit-text-stroke:1px #ffffff55;text-shadow:0 0 22px #ffffff0b}.title-small{font-size:.66em;letter-spacing:-.07em;color:#e9edf4}.hero-desc{font-size:15px;max-width:465px;color:#a7b0bc}.hero-note{font-size:10px;margin-top:32px;letter-spacing:.05em}.hero-visual{position:absolute;inset:0;min-height:100%;z-index:2;display:block;pointer-events:none;overflow:hidden;perspective:1150px;--mx:0deg;--my:0deg;--scroll:0px}.stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 73% 41%,#06e5ff22 0,transparent 40%),radial-gradient(circle at 85% 59%,#f1d34b39 0,transparent 8%),radial-gradient(circle at 79% 65%,#fd568a18 0,transparent 22%);transform:translateY(calc(var(--scroll)*-.12))}.stage-grid{position:absolute;width:72%;height:45%;right:0;bottom:-6%;opacity:.24;background-image:linear-gradient(#67e9ff15 1px,transparent 1px),linear-gradient(90deg,#67e9ff15 1px,transparent 1px);background-size:54px 34px;transform:perspective(480px) rotateX(62deg) translateY(calc(var(--scroll)*-.18));mask-image:linear-gradient(90deg,transparent,#000 25%,#000),linear-gradient(180deg,transparent,#000 22%,#000);transform-origin:bottom center}.scene-label{position:absolute;right:7%;top:13%;font:10px var(--mono);letter-spacing:.22em;color:#a9d6dc88;transform:translateY(calc(var(--scroll)*-.2))}.code-sculpture{position:absolute;right:9%;top:13%;width:58%;height:54%;display:flex;align-items:center;justify-content:center;gap:0;transform-style:preserve-3d;transform:rotateY(calc(var(--mx)*.55)) rotateX(calc(var(--my)*.55)) translateY(calc(var(--scroll)*-.32));transition:transform .18s ease-out;filter:drop-shadow(0 22px 30px #0009)}.code-sculpture span{font:700 clamp(130px,26vw,350px)/.8 var(--display);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:2px #c9f7ffb3;text-shadow:0 0 4px #82eeff,0 0 18px #32dbff77,0 0 40px #19d9ff3b;transform:translateZ(34px);animation:glyph-float 6s ease-in-out infinite}.code-sculpture .slash{color:#c8f169;-webkit-text-stroke:1px #eaffb4;text-shadow:0 0 12px #d8ff79,0 0 35px #c8f169a6;transform:translateZ(75px) rotateZ(5deg);animation-delay:-1.2s}.code-sculpture .gt{animation-delay:-2.5s}.code-cube{position:absolute;right:14%;top:12%;width:90px;height:90px;transform-style:preserve-3d;transform:rotateX(calc(54deg + var(--my))) rotateY(calc(48deg + var(--mx))) translateY(calc(var(--scroll)*-.7));animation:cube-drift 12s ease-in-out infinite}.cube-face{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #9deeffaa;background:linear-gradient(140deg,#9ef6ff26,#1a3f5233);box-shadow:inset 0 0 24px #6ceaff1f,0 0 26px #36dfff22;backdrop-filter:blur(3px);font:500 24px var(--mono);color:#d7fbff;text-shadow:0 0 15px #55eaff}.cube-front{transform:translateZ(45px)}.cube-back{transform:rotateY(180deg) translateZ(45px)}.cube-left{transform:rotateY(-90deg) translateZ(45px)}.cube-right{transform:rotateY(90deg) translateZ(45px)}.cube-top{transform:rotateX(90deg) translateZ(45px)}.cube-bottom{transform:rotateX(-90deg) translateZ(45px)}.terminal-float{position:absolute;right:8%;bottom:14%;width:245px;padding:11px 14px 13px;border:1px solid #9cdefe4a;border-radius:9px;background:linear-gradient(145deg,#121c29dd,#090d15e8);box-shadow:0 16px 52px #0008,0 0 34px #38dfff18;transform:rotateY(calc(-12deg + var(--mx)*.3)) rotateX(calc(7deg + var(--my)*.3)) translateY(calc(var(--scroll)*-.18));transform-style:preserve-3d;animation:terminal-hover 7s ease-in-out infinite;backdrop-filter:blur(12px)}.terminal-bar{display:flex;align-items:center;gap:5px;border-bottom:1px solid #ffffff12;padding-bottom:9px;margin-bottom:9px}.terminal-bar i{width:6px;height:6px;border-radius:50%;background:#ff7188}.terminal-bar i:nth-child(2){background:#ffd266}.terminal-bar i:nth-child(3){background:#7df1bd}.terminal-bar span{margin-left:auto;font:8px var(--mono);color:#72818d;letter-spacing:.12em}.terminal-code{margin:0;font:10px/1.85 var(--mono);color:#c5d4de;white-space:pre}.terminal-code b{font-weight:400;color:#c8f169}.terminal-code em{font-style:normal;color:#65dff0}.discord-float{position:absolute;right:36%;bottom:13%;padding:10px 13px;border:1px solid #b7a6ff57;border-radius:8px;background:#17132bcc;color:#d7ceff;font:10px var(--mono);letter-spacing:.04em;box-shadow:0 0 28px #997bff25;transform:rotateZ(-7deg) translateY(calc(var(--scroll)*-.28));animation:float-tag 5s ease-in-out infinite}.discord-float strong{color:#bba8ff;font-weight:500}.shard{position:absolute;width:42px;height:58px;clip-path:polygon(50% 0,100% 38%,72% 100%,12% 76%,0 26%);border:1px solid #b8f7ff88;background:linear-gradient(140deg,#7feaff66,#5a82ff18 55%,#ffffff08);filter:drop-shadow(0 0 12px #51ddff66);transform:rotateY(calc(34deg + var(--mx))) rotateX(calc(50deg + var(--my))) translateY(calc(var(--scroll)*-.45));animation:shard-drift 8s ease-in-out infinite}.shard-a{top:14%;left:27%}.shard-b{top:54%;right:47%;width:25px;height:34px;animation-delay:-4s;filter:drop-shadow(0 0 10px #ff6bc266);background:linear-gradient(140deg,#ff8ccd66,#9d62ff18)}.shard-c{top:9%;right:46%;width:19px;height:26px;animation-delay:-2s}.beam{position:absolute;height:2px;right:-5%;width:64%;transform:rotate(-4deg) translateY(calc(var(--scroll)*-.16));filter:blur(.2px);animation:beam-sweep 8s ease-in-out infinite}.beam-cyan{top:31%;background:linear-gradient(90deg,transparent,#55eaff,#c4fbff,transparent);box-shadow:0 0 11px #55eaff}.beam-gold{top:58%;right:42%;background:linear-gradient(90deg,transparent,#c8f169,#fff2a1,transparent);box-shadow:0 0 12px #ffe26c}.beam-violet{top:74%;right:-15%;background:linear-gradient(90deg,transparent,#a886ff,#c2b2ff,transparent);box-shadow:0 0 9px #a886ff;opacity:.75}.hero-copy,.hero-visual{will-change:transform}.hero .hero-desc,.hero .actions,.hero .hero-note{position:relative;z-index:4}.topbar{z-index:30}.hero-title .title-solid{color:#f4f6f8}
-    @keyframes beam-breathe{50%{opacity:.5;filter:hue-rotate(30deg)}}@keyframes beam-shift{to{opacity:.45;transform:rotate(-1deg) translateX(2%)}}@keyframes beam-sweep{50%{opacity:.35;translate:4vw 0}}@keyframes glyph-float{50%{translate:0 -9px;filter:brightness(1.3)}}@keyframes cube-drift{50%{translate:0 -17px;rotate:3deg}}@keyframes terminal-hover{50%{translate:0 -9px}}@keyframes float-tag{50%{translate:0 -12px;rotate:2deg}}@keyframes shard-drift{50%{translate:0 -20px;filter:brightness(1.45) drop-shadow(0 0 18px #51ddff88)}}
-    @media(max-width:850px){.hero{min-height:calc(100svh - 76px);padding:62px 6vw 65px}.hero-copy{max-width:570px}.hero-title{font-size:clamp(76px,12vw,115px)}.code-sculpture{right:1%;top:20%;width:64%;opacity:.74}.terminal-float{right:4%;bottom:10%;transform:scale(.88)}.discord-float{right:38%;bottom:11%}.code-cube{right:7%}}
-    @media(max-width:640px){.hero{min-height:calc(100svh - 66px);padding:53px 22px 55px;display:flex;flex-direction:column;justify-content:flex-start}.hero-copy{width:100%;padding-top:0}.hero-title{font-size:clamp(69px,17vw,105px);margin:34px 0 24px;gap:12px}.hero-desc{font-size:14px;max-width:355px}.hero-note{margin-top:24px}.hero-visual{inset:0;min-height:100%;height:100%;}.code-sculpture{top:37%;right:-10%;width:80%;height:35%;opacity:.48}.code-sculpture span{-webkit-text-stroke:1px #c9f7ffb3}.code-cube{width:54px;height:54px;top:17%;right:9%;opacity:.8}.cube-front{transform:translateZ(27px)}.cube-back{transform:rotateY(180deg) translateZ(27px)}.cube-left{transform:rotateY(-90deg) translateZ(27px)}.cube-right{transform:rotateY(90deg) translateZ(27px)}.cube-top{transform:rotateX(90deg) translateZ(27px)}.cube-bottom{transform:rotateX(-90deg) translateZ(27px)}.cube-face{font-size:15px}.terminal-float{right:6%;bottom:6%;width:205px;padding:9px 11px;transform:scale(.84);transform-origin:bottom right}.terminal-code{font-size:8px}.discord-float{right:auto;left:7%;bottom:12%;font-size:8px}.shard-a{top:26%;left:12%}.shard-b{top:57%;right:54%}.shard-c{right:38%}.beam-cyan{top:39%;width:85%}.beam-gold{top:63%;right:8%;width:70%}.beam-violet{top:80%;right:-20%;width:80%}.hero:before{top:30%}.hero:after{top:42%}.stage-grid{width:110%;height:35%}.scene-label{right:5%;top:14%;font-size:8px}}
-    @media(max-width:850px){.hero{gap:35px;min-height:570px}.hero-visual{transform:scale(.83)}.nav-links{gap:18px}.skills-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:34px}}
-    @media(max-width:640px){.wrap{width:min(100% - 36px,520px)}.topbar{height:66px}.nav-links{display:none;position:absolute;top:65px;inset-inline:0;padding:20px 24px;background:#0e1118;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}.nav-links.open{display:flex}.menu-btn{display:block}.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:62px 50px}.hero h1{font-size:51px;margin-top:22px}.hero-desc{font-size:15px}.hero-visual{min-height:330px;margin-top:10px;transform:scale(.78);transform-origin:top center;margin-bottom:-60px}.orbit{width:340px;height:340px}.planet{width:215px;height:215px}.planet-core{font-size:67px}.card-code{top:32px;left:0}.card-discord{bottom:45px;right:0}.section{padding-block:72px}.section-head{display:block;margin-bottom:28px}.section-intro{margin-top:14px}.about-grid{grid-template-columns:1fr;gap:28px}.about-copy{font-size:15px}.project-grid{grid-template-columns:1fr}.project-preview{height:190px}.skills-grid{gap:9px}.skill{padding:13px}.contact-box{padding:29px 23px;display:block}.contact-box .btn{margin-top:22px}.footer-inner{align-items:flex-start;flex-direction:column;gap:5px}}
-    @media(max-width:640px){.shape-cube{right:7%;top:12%}.shape-torus{left:5%;top:23%}.shape-diamond{left:11%;bottom:15%}}
-    @media(max-width:850px){.hero{min-height:calc(100svh - 76px);padding:62px 6vw 65px}.hero .hero-visual{position:absolute;inset:0;min-height:100%;transform:none}.hero-copy{max-width:570px}.hero-title{font-size:clamp(76px,12vw,115px)}.code-sculpture{right:1%;top:20%;width:64%;opacity:.74}.terminal-float{right:4%;bottom:10%;transform:scale(.88)}.discord-float{right:38%;bottom:11%}.code-cube{right:7%}}
-    @media(max-width:640px){.hero{min-height:calc(100svh - 66px);padding:53px 22px 55px;display:flex;flex-direction:column;justify-content:flex-start}.hero-copy{width:100%;padding-top:0}.hero h1.hero-title{font-size:clamp(69px,17vw,105px);margin:34px 0 24px;gap:12px}.hero-desc{font-size:14px;max-width:355px}.hero-note{margin-top:24px}.hero .hero-visual{position:absolute;inset:0;min-height:100%;height:100%;margin:0;transform:none}.code-sculpture{top:37%;right:-10%;width:80%;height:35%;opacity:.48}.code-sculpture span{-webkit-text-stroke:1px #c9f7ffb3}.code-cube{width:54px;height:54px;top:17%;right:9%;opacity:.8}.cube-front{transform:translateZ(27px)}.cube-back{transform:rotateY(180deg) translateZ(27px)}.cube-left{transform:rotateY(-90deg) translateZ(27px)}.cube-right{transform:rotateY(90deg) translateZ(27px)}.cube-top{transform:rotateX(90deg) translateZ(27px)}.cube-bottom{transform:rotateX(-90deg) translateZ(27px)}.cube-face{font-size:15px}.terminal-float{right:6%;bottom:6%;width:205px;padding:9px 11px;transform:scale(.84);transform-origin:bottom right}.terminal-code{font-size:8px}.discord-float{right:auto;left:7%;bottom:12%;font-size:8px}.shard-a{top:26%;left:12%}.shard-b{top:57%;right:54%}.shard-c{right:38%}.beam-cyan{top:39%;width:85%}.beam-gold{top:63%;right:8%;width:70%}.beam-violet{top:80%;right:-20%;width:80%}.hero:before{top:30%}.hero:after{top:42%}.stage-grid{width:110%;height:35%}.scene-label{right:5%;top:14%;font-size:8px}}
-    .hero h1 .title-outline{color:transparent}.brand-icon{display:block;width:32px;height:32px;flex:0 0 32px}
-    .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.project.featured-project{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;min-height:330px}.project.featured-project .project-preview{height:100%;min-height:330px;border:0;border-right:1px solid var(--line)}.project.featured-project .project-body{display:flex;flex-direction:column;justify-content:center;padding:32px}.project-image-wrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#bca4ff29,transparent 53%),linear-gradient(145deg,#111924,#090d13)}.project-image-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 44%,#c8f1690a);z-index:1;pointer-events:none}.project-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;z-index:2}.project:hover .project-image{transform:scale(1.035);filter:saturate(1.08)}.project-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.project-fallback:before,.project-fallback:after{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid #ffffff18;border-radius:50%;transform:rotateX(65deg)}.project-fallback:after{width:52%;border-color:#c8f16936;transform:rotateY(62deg)}.fallback-core{position:relative;z-index:1;font:700 clamp(36px,8vw,80px)/1 var(--display);letter-spacing:-.08em;color:#eef3fa;text-shadow:0 0 22px #9f8aff75,0 0 60px #8368ff44}.fallback-core span{color:#c8f169}.featured-project .fallback-core{font-size:clamp(54px,10vw,118px)}.fallback-chip{position:absolute;bottom:15%;right:8%;border:1px solid #c8f16955;border-radius:7px;background:#0a1115cc;padding:6px 10px;color:#d8fa9a;font:9px var(--mono);letter-spacing:.12em;z-index:1}.family-art{background:radial-gradient(ellipse at 35% 60%,#d1a34922,transparent 60%),linear-gradient(140deg,#17160f,#090c11)}.family-art .fallback-core{color:#e8c56e;text-shadow:0 0 30px #b7873f70}.taqwa-art{background:radial-gradient(ellipse at 50% 65%,#d89a412c,transparent 55%),linear-gradient(145deg,#15130f,#090c11)}.taqwa-art .fallback-core{color:#f3cc79;text-shadow:0 0 26px #c4873888}.project.featured-project .project-type{font-size:11px}.project.featured-project h3{font-size:clamp(28px,3vw,40px);margin:12px 0}.project.featured-project p{font-size:14px;max-width:370px}.project .project-type{margin-top:0}@media(max-width:640px){.project-grid{grid-template-columns:1fr}.project.featured-project{grid-column:auto;display:flex;flex-direction:column;min-height:0}.project.featured-project .project-preview{height:230px;min-height:230px;border-right:0;border-bottom:1px solid var(--line)}.project.featured-project .project-body{padding:23px}.featured-project .fallback-core{font-size:76px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-    .contact-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.contact-links .btn{margin-top:0!important}.discord-contact{border-color:#a99aff6b;color:#ddd5ff;background:#8170e20d}.discord-contact:hover{border-color:#b5a8ff;color:#fff}
+    :root{
+      --ink:#0F0D1A;
+      --deep:#0B0917;
+      --dusk:#181431;
+      --dusk-2:#221D42;
+      --paper:#F2EEE6;
+      --body-text:#D9D5EA;
+      --muted:#9F9AC0;
+      --ember:#FFB54A;
+      --ember-hi:#FFC772;
+      --mint:#7CE3C0;
+      --lilac:#A9A4F0;
+      --line:rgb(242 238 230 / .11);
+      --line-strong:rgb(242 238 230 / .24);
+      --display:'Bricolage Grotesque','Cairo',system-ui,sans-serif;
+      --body:'Cairo',system-ui,sans-serif;
+      --code:'JetBrains Mono',ui-monospace,monospace;
+      --ease:cubic-bezier(.2,.7,.2,1);
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;background:var(--ink)}
+    body{margin:0;background:var(--ink);color:var(--paper);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{color:inherit}
+    button{font:inherit;color:inherit}
+    p,dl,ul{margin:0}
+    [id]{scroll-margin-top:96px}
+    :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
+
+    h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+    h1{font-size:clamp(2.75rem,6.6vw,5.5rem);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+    h2{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+    h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+    p{text-wrap:pretty}
+    :lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) .brand-word{letter-spacing:0}
+
+    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+    .skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:70;padding:10px 14px;border-radius:10px;background:var(--ember);color:#1A1204;font-weight:600;text-decoration:none}
+    .skip:focus{top:12px}
+
+    .progress{position:fixed;inset-inline:0;top:0;height:2px;z-index:40;background:linear-gradient(90deg,var(--ember),var(--mint));transform-origin:left center;transform:scaleX(var(--p,0))}
+    [dir="rtl"] .progress{transform-origin:right center}
+
+    /* Header */
+    .topbar{position:sticky;top:0;z-index:30;background:rgb(15 13 26 / .74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-block-end:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none}
+    .brand-mark{width:32px;height:32px;flex:none}
+    .brand-dot{color:var(--ember)}
+    .nav-links{display:flex;gap:30px}
+    .nav-links a{position:relative;padding-block:6px;color:var(--body-text);text-decoration:none;font-size:.9375rem}
+    .nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+    [dir="rtl"] .nav-links a::after{transform-origin:right center}
+    .nav-links a:hover{color:var(--paper)}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .lang{padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;font-size:.875rem;font-weight:600;cursor:pointer;transition:border-color .25s,color .25s,background-color .25s}
+    .lang:hover{border-color:var(--ember);color:var(--ember)}
+    .menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:12px;background:transparent;cursor:pointer}
+    .menu-btn svg{width:20px;height:20px}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(56px,8vw,112px) clamp(72px,10vw,124px)}
+    .hero::before{content:"";position:absolute;z-index:-1;width:min(820px,110vw);aspect-ratio:1;top:-220px;inset-inline-end:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 181 74 / .17),transparent)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(40px,6vw,96px);align-items:center}
+    .status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;color:var(--body-text);background:rgb(34 29 66 / .5)}
+    .status-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+    .status-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);animation:ping 2.4s var(--ease) infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+    .hero h1{margin-block:26px 22px}
+    .hero-desc{max-width:32em;font-size:1.1875rem;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:36px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:12px;font:600 .9375rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background-color .25s,border-color .25s,color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0) scale(.98)}
+    .btn-primary{background:var(--ember);color:#1A1204}
+    .btn-primary:hover{background:var(--ember-hi)}
+    .btn-ghost{border-color:var(--line-strong);color:var(--paper);background:transparent}
+    .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+    /* Chat demo (hero) */
+    .chat{position:relative;background:var(--dusk);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgb(0 0 0 / .85)}
+    .chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-block-end:1px solid var(--line);font-weight:600;font-size:.9375rem}
+    .live{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:500;color:var(--muted)}
+    .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+    .feed{display:flex;flex-direction:column;gap:18px;min-height:340px;padding:22px 18px}
+    .msg{display:flex;gap:12px;align-items:flex-start}
+    .js .msg{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+    .js .msg.in{opacity:1;transform:none}
+    .avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:.8125rem;font-weight:700}
+    .avatar-you{background:var(--lilac);color:#1A1530}
+    .avatar-bot{background:var(--ember);color:#1A1204}
+    .avatar-bot svg{width:20px;height:20px}
+    .msg-head{display:flex;align-items:center;gap:8px;font-size:.875rem}
+    .msg-name{font-weight:700}
+    .bot-tag{padding:3px 6px;border-radius:5px;background:var(--dusk-2);color:var(--lilac);font:500 .6875rem/1 var(--code)}
+    .msg-body{margin-block-start:4px;font-size:.9375rem;color:var(--body-text)}
+    .cmd{padding:2px 7px;border-radius:6px;background:rgb(124 227 192 / .1);color:var(--mint);font:500 .8125rem/1.5 var(--code);text-decoration:none}
+    .cmd:hover{background:rgb(124 227 192 / .2)}
+    .embed{max-width:380px;margin-block-start:10px;padding:14px 16px;border-radius:10px;background:var(--deep);border-inline-start:3px solid var(--ember)}
+    .embed-title{font-family:var(--display);font-weight:650;font-size:1.0625rem}
+    .embed-desc{margin-block-start:4px;font-size:.875rem;color:var(--muted)}
+    .embed-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block-start:12px}
+    .embed-fields dt{font-size:.75rem;color:var(--muted)}
+    .embed-fields dd{margin:2px 0 0;font-size:.875rem;color:var(--paper)}
+    .composer{display:flex;align-items:center;min-height:52px;margin:0 16px 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);font:400 .875rem/1.5 var(--code);color:var(--body-text)}
+    .caret{display:inline-block;width:2px;height:1.15em;margin-inline-start:2px;background:var(--ember)}
+    .chat.typing .caret{animation:blink 1s steps(1) infinite}
+    .chat.done .caret{display:none}
+    @keyframes blink{50%{opacity:0}}
+
+    /* Sections */
+    .section{padding-block:clamp(84px,11vw,132px)}
+    .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-block-end:clamp(40px,5vw,64px)}
+    .section-head p{max-width:34ch;color:var(--muted)}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+    .about-intro{margin-block-start:20px;max-width:30em;color:var(--muted)}
+    .about-copy{max-width:34em;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.6;color:var(--body-text)}
+    .about-copy strong{color:var(--paper);font-weight:700}
+    .chips-title{margin-block:40px 14px;font:600 1rem/1.4 var(--body);color:var(--muted)}
+    .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+    .chips li{padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.9375rem}
+
+    /* Work */
+    .work{background:var(--deep)}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .project{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:var(--dusk);border:1px solid var(--line);border-radius:20px;transition:transform .45s var(--ease),border-color .35s}
+    .project:hover,.project:focus-within{transform:translateY(-4px);border-color:rgb(255 181 74 / .42)}
+    .project::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgb(255 181 74 / .13),transparent 62%);transition:opacity .35s}
+    .project:hover::after{opacity:1}
+    .project.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+    .project-preview{position:relative;isolation:isolate;display:grid;place-items:center;min-height:240px;padding:30px;overflow:hidden;background:radial-gradient(ellipse at 28% 18%,var(--tint,transparent),transparent 64%),var(--dusk-2);border-block-end:1px solid var(--line)}
+    .project.featured .project-preview{min-height:360px;border-block-end:0;border-inline-end:1px solid var(--line)}
+    .project-shot{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center}
+    .mock{position:relative;z-index:0;width:min(100%,340px);padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--deep);box-shadow:0 24px 50px -24px rgb(0 0 0 / .75)}
+    .log-row{display:flex;align-items:center;gap:10px;padding:10px 6px;border-block-end:1px solid var(--line);font-size:.875rem;color:var(--body-text)}
+    .log-row:last-child{border-block-end:0}
+    .log-row time{margin-inline-start:auto;font-size:.75rem;color:var(--muted)}
+    .tick{width:8px;height:8px;flex:none;border-radius:50%}
+    .tick.warn{background:var(--ember)}
+    .tick.ok{background:var(--mint)}
+    .tick.info{background:var(--lilac)}
+    .bar{display:flex;gap:6px;margin-block-end:12px}
+    .bar i{width:8px;height:8px;border-radius:50%;background:var(--dusk-2)}
+    .site-hero{height:96px;border-radius:10px;background:linear-gradient(125deg,#4A3A78,#231D45)}
+    .site-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-block-start:10px}
+    .site-row span{height:54px;border-radius:8px;background:var(--dusk-2)}
+    .bot-head{display:flex;align-items:center;gap:10px;font-weight:700}
+    .crescent{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ember);color:#1A1204;font-size:1rem}
+    .bubble{margin-block-start:10px;padding:10px 12px;border-radius:12px;background:var(--dusk-2);font-size:1rem;color:var(--paper)}
+    .bubble-note{margin-block-start:6px;font-size:.75rem;color:var(--muted)}
+    .project-body{display:flex;flex:1;flex-direction:column;gap:12px;padding:26px 28px 28px}
+    .project.featured .project-body{justify-content:center;padding:40px}
+    .project-kind{font-size:.875rem;font-weight:600;color:var(--ember)}
+    .project h3{font-size:1.625rem}
+    .project.featured h3{font-size:clamp(2rem,3.4vw,2.75rem)}
+    .project-desc{max-width:38ch;font-size:.9375rem;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-block-start:6px;padding:0}
+    .tags li{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:500 .75rem/1 var(--code);color:var(--body-text)}
+
+    /* Toolkit */
+    .commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .commands > div{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--dusk);transition:transform .35s var(--ease),border-color .3s}
+    .commands > div:hover{transform:translateY(-3px);border-color:rgb(124 227 192 / .45)}
+    .commands dt code{font:500 1.125rem/1.3 var(--code);color:var(--mint)}
+    .commands dd{margin:12px 0 0;color:var(--muted)}
+
+    /* Contact */
+    .contact-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px;overflow:hidden;padding:clamp(32px,5vw,64px);border:1px solid var(--line);border-radius:28px;background:var(--dusk)}
+    .contact-panel::before{content:"";position:absolute;z-index:-1;width:520px;aspect-ratio:1;top:-260px;inset-inline-end:-180px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 181 74 / .18),transparent)}
+    .contact-panel p{margin-block-start:16px;max-width:40ch;color:var(--muted)}
+    .contact-actions{display:grid;gap:12px}
+    .contact-actions .btn{width:100%}
+    .handle{margin-block-start:6px;font-size:.9375rem;color:var(--body-text)}
+    .handle-val{font-family:var(--code);color:var(--lilac)}
+
+    /* Footer */
+    .footer{padding-block:32px;border-block-start:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+    .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+
+    /* Toast */
+    .toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;z-index:60;padding:12px 18px;border-radius:12px;background:var(--ember);color:#1A1204;font-size:.9375rem;font-weight:600;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero-grid,.about-grid,.contact-panel{grid-template-columns:minmax(0,1fr)}
+      .project.featured{grid-template-columns:minmax(0,1fr)}
+      .project.featured .project-preview{min-height:280px;border-inline-end:0;border-block-end:1px solid var(--line)}
+      .chat{max-width:560px}
+    }
+    @media (max-width:760px){
+      .nav-links{display:none;position:absolute;top:72px;inset-inline:0;flex-direction:column;gap:4px;padding:16px 24px 24px;background:var(--ink);border-block-end:1px solid var(--line)}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px 0}
+      .menu-btn{display:inline-flex}
+      .work-grid,.commands{grid-template-columns:minmax(0,1fr)}
+      .project.featured .project-body{padding:28px}
+    }
+    @media (max-width:640px){
+      .wrap{width:min(100% - 40px,560px)}
+      .embed-fields{grid-template-columns:1fr}
+      .feed{padding:18px 14px;min-height:0}
+      .composer{margin:0 12px 12px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+      .js .msg{opacity:1;transform:none}
+    }
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="wrap nav">
-    <a class="brand" href="#home" aria-label="Santa home"><img class="brand-icon" src="./santa-mark.svg" alt=""><span>Santa<span style="color:var(--lime)">.</span></span></a>
-    <nav class="nav-links" id="navLinks"><a href="#about" data-ar="عني" data-en="About">عني</a><a href="#work" data-ar="أعمالي" data-en="Work">أعمالي</a><a href="#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></nav>
-    <div class="nav-actions"><button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button></div>
-  </div></header>
-  <main>
-    <section class="wrap hero" id="home">
-      <div class="hero-copy">
-        <div class="availability"><i class="dot"></i><span data-ar="متاح لمشاريع جديدة" data-en="AVAILABLE FOR PROJECTS">متاح لمشاريع جديدة</span></div>
-        <h1 class="hero-title"><span class="title-solid">Make it<span class="accent-dot">.</span></span><span class="title-outline">Code it.</span><span class="title-solid title-small">Ship it.</span></h1>
-        <p class="hero-desc" data-ar="أنا Santa، مطور ويب وبوتات Discord. أحوّل الأفكار إلى تجارب رقمية واضحة، سريعة، ومصممة بعناية. " data-en="I'm Santa, a web developer and Discord bot builder. I turn ideas into thoughtful, fast, and polished digital experiences.">أنا Santa، مطور ويب وبوتات Discord. أحوّل الأفكار إلى تجارب رقمية واضحة، سريعة، ومصممة بعناية.</p>
-        <div class="actions"><a class="btn btn-primary" href="#work"><span data-ar="شوف شغلي" data-en="Explore my work">شوف شغلي</span><span class="btn-arrow">↗</span></a><a class="btn" href="#contact"><span data-ar="خلينا نتكلم" data-en="Let's talk">خلينا نتكلم</span></a></div>
-        <div class="hero-note"><span>WEB / DISCORD / CREATIVE CODE</span><br><span data-ar="واجهة بسيطة. تجربة تفضل في الذاكرة." data-en="Clean interface. Memorable experience.">واجهة بسيطة. تجربة تفضل في الذاكرة.</span></div>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="#FFB54A"/>
+      <path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#0F0D1A" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-word" translate="no">Santa<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#toolkit" data-i18n="nav_toolkit">Toolkit</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang" id="langBtn" type="button" lang="ar">عربي</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-      <div class="hero-visual" aria-hidden="true"><div class="stage-glow"></div><div class="stage-grid"></div><div class="scene-label">CREATIVE CODE / BUILD 001</div><div class="beam beam-cyan"></div><div class="beam beam-gold"></div><div class="beam beam-violet"></div><div class="code-sculpture"><span class="lt">&lt;</span><span class="slash">/</span><span class="gt">&gt;</span></div><div class="code-cube"><div class="cube-face cube-front">JS</div><div class="cube-face cube-back">{ }</div><div class="cube-face cube-left">&lt;/&gt;</div><div class="cube-face cube-right">01</div><div class="cube-face cube-top">&lt;</div><div class="cube-face cube-bottom">/&gt;</div></div><div class="shard shard-a"></div><div class="shard shard-b"></div><div class="shard shard-c"></div><div class="discord-float"><strong>DISCORD.JS</strong> / BOT ONLINE</div><div class="terminal-float"><div class="terminal-bar"><i></i><i></i><i></i><span>IDEA.JS</span></div><pre class="terminal-code"><b>const</b> idea = <em>"your next project"</em>;
-<b>await</b> build(idea);
-ship(<em>"something great"</em>);</pre></div></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status">Available for new projects</span></p>
+          <h1 data-i18n="hero_title">Websites and Discord bots, built to be used.</h1>
+          <p class="hero-desc" data-i18n="hero_desc">I’m Santa, a web developer and Discord bot builder. I turn ideas into fast, polished websites and bots that people actually enjoy using.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#work" data-i18n="cta_work">Explore My Work</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Let’s Talk</a>
+          </div>
+        </div>
+
+        <div class="chat" id="chat" dir="ltr">
+          <div class="chat-head">
+            <span class="chan"># lets-build</span>
+            <span class="live">Online</span>
+          </div>
+          <div class="feed" id="feed">
+            <div class="msg">
+              <span class="avatar avatar-you" aria-hidden="true">Y</span>
+              <div>
+                <div class="msg-head"><span class="msg-name">You</span></div>
+                <p class="msg-body"><span class="cmd">/build</span> project: “Family Website”</p>
+              </div>
+            </div>
+            <div class="msg">
+              <span class="avatar avatar-bot" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#1A1204" stroke-width="3" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <div class="msg-head"><span class="msg-name">Santa</span><span class="bot-tag">BOT</span></div>
+                <div class="embed">
+                  <p class="embed-title">Family Website</p>
+                  <p class="embed-desc">A custom site built around a family’s identity, story, and community.</p>
+                  <dl class="embed-fields">
+                    <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
+                    <div><dt>Status</dt><dd>Shipped</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="msg">
+              <span class="avatar avatar-bot" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#1A1204" stroke-width="3" stroke-linecap="round"/></svg>
+              </span>
+              <div>
+                <div class="msg-head"><span class="msg-name">Santa</span><span class="bot-tag">BOT</span></div>
+                <p class="msg-body">Want one like this for your community? Try <a class="cmd" href="#contact">/hire</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="composer" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="about"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">01 / ABOUT</div><h2 data-ar="كود له غرض." data-en="Code with purpose.">كود له غرض.</h2></div><p class="section-intro" data-ar="أهتم بالتفاصيل الصغيرة التي تجعل المنتج أسهل وأجمل في الاستخدام." data-en="I care about the small details that make a product easier and more enjoyable to use.">أهتم بالتفاصيل الصغيرة التي تجعل المنتج أسهل وأجمل في الاستخدام.</p></div>
-      <div class="about-grid"><p class="about-copy" data-ar="أحب بناء الأشياء التي تحل مشكلة فعلية — من <strong>مواقع ويب عصرية</strong> إلى <strong>بوتات Discord ذكية</strong> تساعد المجتمعات على التنظيم والتفاعل. أوازن بين الشكل والأداء، وأتعامل مع كل مشروع كفرصة لصنع شيء يستحق الاستخدام." data-en="I love building things that solve real problems — from <strong>modern websites</strong> to <strong>smart Discord bots</strong> that help communities stay organized and engaged. I balance visual craft with performance, and treat every project as a chance to make something worth using.">أحب بناء الأشياء التي تحل مشكلة فعلية — من <strong>مواقع ويب عصرية</strong> إلى <strong>بوتات Discord ذكية</strong> تساعد المجتمعات على التنظيم والتفاعل. أوازن بين الشكل والأداء، وأتعامل مع كل مشروع كفرصة لصنع شيء يستحق الاستخدام.</p>
-      <div class="stats"><div class="stat"><div class="stat-num">01</div><div class="stat-label" data-ar="تجارب ويب تركز على المستخدم" data-en="User-focused web experiences">تجارب ويب تركز على المستخدم</div></div><div class="stat"><div class="stat-num">02</div><div class="stat-label" data-ar="بوتات Discord مخصصة" data-en="Custom Discord bots">بوتات Discord مخصصة</div></div><div class="stat"><div class="stat-num">∞</div><div class="stat-label" data-ar="قهوة وأفكار جديدة" data-en="Coffee & new ideas">قهوة وأفكار جديدة</div></div><div class="stat"><div class="stat-num">↗</div><div class="stat-label" data-ar="دائمًا أتعلم وأطوّر" data-en="Always learning & improving">دائمًا أتعلم وأطوّر</div></div></div></div>
-    </div></section>
-
-    <section class="section projects" id="work"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">02 / SELECTED WORK</div><h2 data-ar="أفكار تتحول لمنتجات." data-en="Ideas, made real.">أفكار تتحول لمنتجات.</h2></div><p class="section-intro" data-ar="نماذج لما أقدر أبنيه لمشروعك القادم." data-en="A glimpse of what I can build for your next project.">نماذج لما أقدر أبنيه لمشروعك القادم.</p></div>
-      <div class="project-grid">
-        <article class="project featured-project"><div class="project-preview project-image-wrap"><div class="project-fallback"><div class="fallback-core">S<span>X</span></div><span class="fallback-chip">MODERATION / AUTOMATION</span></div><img class="project-image" src="assets/space-x.png" alt="Space X Discord moderation bot" onerror="this.remove()"></div><div class="project-body"><span class="project-type">DISCORD / MODERATION BOT</span><h3>Space X</h3><p>A Discord moderation bot built to keep server management clear, consistent, and under control.</p><div class="tags"><span class="tag">DISCORD.JS</span><span class="tag">MODERATION</span><span class="tag">AUTOMATION</span></div></div></article>
-        <article class="project"><div class="project-preview project-image-wrap family-art"><div class="project-fallback"><div class="fallback-core">F<span>W</span></div><span class="fallback-chip">FAMILY WEBSITE</span></div><img class="project-image" src="assets/hw.png" alt="Family Website project preview" onerror="this.remove()"></div><div class="project-body"><span class="project-type">WEB / COMMUNITY</span><h3>Family Website</h3><p>A custom website shaped around a family's identity, story, and community.</p><div class="tags"><span class="tag">WEB DESIGN</span><span class="tag">RESPONSIVE</span><span class="tag">COMMUNITY</span></div></div></article>
-        <article class="project"><div class="project-preview project-image-wrap taqwa-art"><div class="project-fallback"><div class="fallback-core">☾</div><span class="fallback-chip">ISLAMIC BOT</span></div><img class="project-image" src="assets/tq.png" alt="Taqwa Islamic bot project preview" onerror="this.remove()"></div><div class="project-body"><span class="project-type">DISCORD / ISLAMIC BOT</span><h3>Taqwa</h3><p>An Islamic Discord bot designed to bring faith-focused tools into the community experience.</p><div class="tags"><span class="tag">DISCORD.JS</span><span class="tag">COMMUNITY</span><span class="tag">BOT</span></div></div></article>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h2 data-i18n="about_title">Code with Purpose.</h2>
+          <p class="about-intro" data-i18n="about_intro">I care about the small details that make a product easier and more enjoyable to use.</p>
+        </div>
+        <div>
+          <p class="about-copy" data-i18n-html="about_body">I love building things that solve real problems, from <strong>modern websites</strong> to <strong>smart Discord bots</strong> that help communities stay organized and engaged. I balance visual craft with performance, and treat every project as a chance to make something worth using.</p>
+          <h3 class="chips-title" data-i18n="build_title">What I build</h3>
+          <ul class="chips">
+            <li data-i18n="chip_web">Websites</li>
+            <li data-i18n="chip_bots">Discord bots</li>
+            <li data-i18n="chip_mod">Moderation tools</li>
+            <li data-i18n="chip_comm">Community tools</li>
+          </ul>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section" id="skills"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / TOOLKIT</div><h2 data-ar="أدواتي اليومية." data-en="My everyday toolkit.">أدواتي اليومية.</h2></div><p class="section-intro" data-ar="أختار الأداة المناسبة للمشكلة، وأركز على تجربة سلسة من البداية للنهاية." data-en="I choose the right tool for the problem and focus on a smooth end-to-end experience.">أختار الأداة المناسبة للمشكلة، وأركز على تجربة سلسة من البداية للنهاية.</p></div>
-      <div class="skills-grid"><article class="skill"><div class="skill-icon">&lt;/&gt;</div><h3>HTML / CSS</h3><p data-ar="واجهات متجاوبة وتفاصيل دقيقة" data-en="Responsive interfaces, considered details">واجهات متجاوبة وتفاصيل دقيقة</p></article><article class="skill"><div class="skill-icon">JS_</div><h3>JavaScript</h3><p data-ar="تفاعلات سريعة ومنطق واضح" data-en="Fast interactions, clear logic">تفاعلات سريعة ومنطق واضح</p></article><article class="skill"><div class="skill-icon">{ }</div><h3>Node.js</h3><p data-ar="خدمات وأدوات تعمل بكفاءة" data-en="Efficient services and tools">خدمات وأدوات تعمل بكفاءة</p></article><article class="skill"><div class="skill-icon">#</div><h3>Discord.js</h3><p data-ar="بوتات وتجارب مجتمعية مخصصة" data-en="Custom bots and community experiences">بوتات وتجارب مجتمعية مخصصة</p></article></div>
-    </div></section>
+    <section class="section work" id="work">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 data-i18n="work_title">Ideas, Made Real.</h2>
+          <p data-i18n="work_intro">A glimpse of what I can build for your next project.</p>
+        </header>
 
-    <section class="section contact" id="contact"><div class="wrap"><div class="contact-box"><div><div class="eyebrow">04 / LET'S BUILD</div><h2 data-ar="عندك فكرة؟" data-en="Have an idea?"><span>عندك فكرة؟</span></h2><p data-ar="سواء محتاج موقع أو بوت Discord لمجتمعك، ابعتلي تفاصيل فكرتك ونبدأ." data-en="Need a website or a Discord bot for your community? Tell me what you're thinking and let's get started.">سواء محتاج موقع أو بوت Discord لمجتمعك، ابعتلي تفاصيل فكرتك ونبدأ.</p><div class="contact-links"><a class="btn btn-primary" href="mailto:santos.dev.g11@gmail.com?subject=Project%20inquiry%20for%20Santa"><span>Email me</span><span class="btn-arrow">↗</span></a><a class="btn discord-contact" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" data-discord-copy><span class="discord-label">Discord · _s25</span><span class="btn-arrow">↗</span></a></div></div></div></div></section>
+        <div class="work-grid">
+          <article class="project featured" style="--tint:rgb(124 227 192 / .16)">
+            <div class="project-preview">
+              <img class="project-shot" src="assets/FRACT.png" alt="FRACT Bot in a server" width="1200" height="750" loading="lazy" onerror="this.remove()">
+              <div class="mock" aria-hidden="true">
+                <div class="log-row"><i class="tick warn"></i><span>Invite link removed</span><time>now</time></div>
+                <div class="log-row"><i class="tick ok"></i><span>Role assigned to new member</span><time>2m</time></div>
+                <div class="log-row"><i class="tick info"></i><span>Message flagged for review</span><time>8m</time></div>
+                <div class="log-row"><i class="tick warn"></i><span>Repeated mentions blocked</span><time>14m</time></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-kind" data-i18n="spacex_kind">Discord / Moderation bot</p>
+              <h3>FRACT Bot</h3>
+              <p class="project-desc" data-i18n="spacex_desc">A Discord moderation bot built to keep server management clear, consistent, and under control.</p>
+              <ul class="tags"><li translate="no">Discord.js</li><li>Moderation</li><li>Automation</li></ul>
+            </div>
+          </article>
+
+          <article class="project featured" style="--tint:rgb(169 164 240 / .2)">
+            <div class="project-preview">
+              <img class="project-shot" src="assets/hw.png" alt="Family Website project preview" width="1200" height="750" loading="lazy" onerror="this.remove()">
+              <div class="mock mock-site" aria-hidden="true">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div class="site-hero"></div>
+                <div class="site-row"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-kind" data-i18n="fam_kind">Web / Community</p>
+              <h3>Family Website</h3>
+              <p class="project-desc" data-i18n="fam_desc">A custom website shaped around a family’s identity, story, and community.</p>
+              <ul class="tags"><li>Web design</li><li>Responsive</li><li>Community</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toolkit">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 data-i18n="tk_title">My Everyday Toolkit.</h2>
+          <p data-i18n="tk_intro">I choose the right tool for the problem and focus on a smooth end-to-end experience.</p>
+        </header>
+        <dl class="commands">
+          <div><dt><code>/html-css</code></dt><dd data-i18n="tk_html">Responsive interfaces, considered details</dd></div>
+          <div><dt><code>/javascript</code></dt><dd data-i18n="tk_js">Fast interactions, clear logic</dd></div>
+          <div><dt><code>/node-js</code></dt><dd data-i18n="tk_node">Efficient services and tools</dd></div>
+          <div><dt><code>/discord-js</code></dt><dd data-i18n="tk_discord">Custom bots and community experiences</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <h2 data-i18n="contact_title">Have an Idea?</h2>
+            <p data-i18n="contact_body">Need a website or a Discord bot for your community? Tell me what you’re thinking and let’s get started.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:santos.dev.g11@gmail.com?subject=Project%20inquiry%20for%20Santa" data-i18n="btn_email">Email Me</a>
+            <button class="btn btn-ghost" id="copyDiscord" type="button" data-i18n="btn_copy">Copy Discord Handle</button>
+            <p class="handle"><span data-i18n="discord_label">Discord</span>: <span class="handle-val" translate="no">_s25</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><div class="brand"><img class="brand-icon" src="./santa-mark.svg" alt=""><span>Santa<span style="color:var(--lime)">.</span></span></div><div class="footer-note" data-ar="صُنع بتركيز وقليل من القهوة." data-en="Made with focus and a little coffee.">صُنع بتركيز وقليل من القهوة.</div><div class="footer-meta">© <span id="year"></span> SANTA</div></div></footer>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-word" translate="no">Santa<span class="brand-dot">.</span></span>
+      </a>
+      <p data-i18n="footer_note">Made with focus and a little coffee.</p>
+      <p>© <span id="year"></span> Santa</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset.en});
-    document.querySelectorAll('[data-ar]').forEach(el=>el.removeAttribute('data-ar'));
-    document.querySelectorAll('[data-en]').forEach(el=>el.removeAttribute('data-en'));
-    document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
-    document.querySelectorAll('#navLinks a').forEach(link=>link.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
-    document.getElementById('year').textContent=new Date().getFullYear();
-    document.querySelector('[data-discord-copy]').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText('_s25').catch(()=>{})});
-    const scene=document.querySelector('.hero-visual');let pointerX=0,pointerY=0,scrollY=0,framePending=false;
-    function paintScene(){scene.style.setProperty('--mx',`${pointerX}deg`);scene.style.setProperty('--my',`${pointerY}deg`);scene.style.setProperty('--scroll',`${scrollY}px`);framePending=false}
-    function queueScene(){if(!framePending){framePending=true;requestAnimationFrame(paintScene)}}
-    document.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;pointerX=((event.clientX/window.innerWidth)-.5)*8;pointerY=((event.clientY/window.innerHeight)-.5)*-6;queueScene()},{passive:true});
-    window.addEventListener('scroll',()=>{scrollY=Math.min(window.scrollY*.15,150);queueScene()},{passive:true});
-    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
-    document.querySelectorAll('.section-head,.project,.skill,.contact-box').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
-    const sceneQuery=window.matchMedia('(pointer:fine)');if(!sceneQuery.matches){pointerX=0;pointerY=0}
+    const DICT = {
+      en: {
+        title: 'Santa — Web Developer & Discord Bot Builder',
+        skip: 'Skip to content',
+        lang_btn: 'عربي',
+        lang_aria: 'Switch language to Arabic',
+        menu_open: 'Open menu',
+        menu_close: 'Close menu',
+        nav_about: 'About', nav_work: 'Work', nav_toolkit: 'Toolkit', nav_contact: 'Contact',
+        status: 'Available for new projects',
+        hero_title: 'Websites and Discord bots, built to be used.',
+        hero_desc: 'I’m Santa, a web developer and Discord bot builder. I turn ideas into fast, polished websites and bots that people actually enjoy using.',
+        cta_work: 'Explore My Work', cta_contact: 'Let’s Talk',
+        about_title: 'Code with Purpose.',
+        about_intro: 'I care about the small details that make a product easier and more enjoyable to use.',
+        about_body: 'I love building things that solve real problems, from <strong>modern websites</strong> to <strong>smart Discord bots</strong> that help communities stay organized and engaged. I balance visual craft with performance, and treat every project as a chance to make something worth using.',
+        build_title: 'What I build',
+        chip_web: 'Websites', chip_bots: 'Discord bots', chip_mod: 'Moderation tools', chip_comm: 'Community tools',
+        work_title: 'Ideas, Made Real.',
+        work_intro: 'A glimpse of what I can build for your next project.',
+        spacex_kind: 'Discord / Moderation bot',
+        spacex_desc: 'A Discord moderation bot built to keep server management clear, consistent, and under control.',
+        fam_kind: 'Web / Community',
+        fam_desc: 'A custom website shaped around a family’s identity, story, and community.',
+        taq_kind: 'Discord / Islamic bot',
+        taq_desc: 'An Islamic Discord bot designed to bring faith-focused tools into the community experience.',
+        tk_title: 'My Everyday Toolkit.',
+        tk_intro: 'I choose the right tool for the problem and focus on a smooth end-to-end experience.',
+        tk_html: 'Responsive interfaces, considered details',
+        tk_js: 'Fast interactions, clear logic',
+        tk_node: 'Efficient services and tools',
+        tk_discord: 'Custom bots and community experiences',
+        contact_title: 'Have an Idea?',
+        contact_body: 'Need a website or a Discord bot for your community? Tell me what you’re thinking and let’s get started.',
+        btn_email: 'Email Me', btn_copy: 'Copy Discord Handle', discord_label: 'Discord',
+        toast_ok: 'Copied _s25', toast_fail: 'Couldn’t copy. The handle is _s25',
+        footer_note: 'Made with focus and a little coffee.'
+      },
+      ar: {
+        title: 'Santa — مطور ويب وبوتات Discord',
+        skip: 'تخطي إلى المحتوى',
+        lang_btn: 'English',
+        lang_aria: 'التبديل إلى الإنجليزية',
+        menu_open: 'فتح القائمة',
+        menu_close: 'إغلاق القائمة',
+        nav_about: 'عني', nav_work: 'أعمالي', nav_toolkit: 'أدواتي', nav_contact: 'تواصل',
+        status: 'متاح لمشاريع جديدة',
+        hero_title: 'مواقع وبوتات Discord، مبنية لتُستخدم فعلًا.',
+        hero_desc: 'أنا Santa، مطور ويب وبوتات Discord. أحوّل الأفكار إلى مواقع وبوتات سريعة ومصقولة يستمتع الناس باستخدامها.',
+        cta_work: 'شوف شغلي', cta_contact: 'خلينا نتكلم',
+        about_title: 'كود له غرض.',
+        about_intro: 'أهتم بالتفاصيل الصغيرة التي تجعل المنتج أسهل وأجمل في الاستخدام.',
+        about_body: 'أحب بناء الأشياء التي تحل مشكلة فعلية، من <strong>مواقع ويب عصرية</strong> إلى <strong>بوتات Discord ذكية</strong> تساعد المجتمعات على التنظيم والتفاعل. أوازن بين الشكل والأداء، وأتعامل مع كل مشروع كفرصة لصنع شيء يستحق الاستخدام.',
+        build_title: 'أبني',
+        chip_web: 'مواقع ويب', chip_bots: 'بوتات Discord', chip_mod: 'أدوات إشراف', chip_comm: 'أدوات للمجتمعات',
+        work_title: 'أفكار تتحول لمنتجات.',
+        work_intro: 'نماذج لما أقدر أبنيه لمشروعك القادم.',
+        spacex_kind: 'بوت Discord للإشراف',
+        spacex_desc: 'بوت إشراف على Discord مصمم ليجعل إدارة السيرفر واضحة ومتسقة ومحكومة.',
+        fam_kind: 'ويب / مجتمع',
+        fam_desc: 'موقع مخصص يعكس هوية العائلة وقصتها ومجتمعها.',
+        taq_kind: 'بوت Discord إسلامي',
+        taq_desc: 'بوت Discord إسلامي يقدم أدوات تخدم الإيمان داخل تجربة المجتمع.',
+        tk_title: 'أدواتي اليومية.',
+        tk_intro: 'أختار الأداة المناسبة للمشكلة، وأركز على تجربة سلسة من البداية للنهاية.',
+        tk_html: 'واجهات متجاوبة وتفاصيل دقيقة',
+        tk_js: 'تفاعلات سريعة ومنطق واضح',
+        tk_node: 'خدمات وأدوات تعمل بكفاءة',
+        tk_discord: 'بوتات وتجارب مجتمعية مخصصة',
+        contact_title: 'عندك فكرة؟',
+        contact_body: 'سواء محتاج موقع أو بوت Discord لمجتمعك، ابعتلي تفاصيل فكرتك ونبدأ.',
+        btn_email: 'ابعتلي إيميل', btn_copy: 'انسخ اسم Discord', discord_label: 'Discord',
+        toast_ok: 'تم نسخ _s25', toast_fail: 'تعذّر النسخ. الاسم هو _s25',
+        footer_note: 'صُنع بتركيز وقليل من القهوة.'
+      }
+    };
+
+    const root = document.documentElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const langBtn = document.getElementById('langBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const toastEl = document.getElementById('toast');
+    let current = 'en';
+    let toastTimer;
+
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? DICT[current].menu_close : DICT[current].menu_open);
+    }
+
+    function setLang(lang) {
+      const d = DICT[lang];
+      current = lang;
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = d.title;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = d[el.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });
+      langBtn.textContent = d.lang_btn;
+      langBtn.lang = lang === 'ar' ? 'en' : 'ar';
+      langBtn.setAttribute('aria-label', d.lang_aria);
+      setMenu(navLinks.classList.contains('open'));
+      try { localStorage.setItem('santa-lang', lang); } catch (e) {}
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem('santa-lang'); } catch (e) {}
+    const browserWantsArabic = (navigator.languages || [navigator.language]).some(l => /^ar/i.test(l));
+    setLang(saved === 'ar' || saved === 'en' ? saved : (browserWantsArabic ? 'ar' : 'en'));
+
+    langBtn.addEventListener('click', () => setLang(current === 'en' ? 'ar' : 'en'));
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    document.getElementById('copyDiscord').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('_s25');
+        showToast(DICT[current].toast_ok);
+      } catch (err) {
+        showToast(DICT[current].toast_fail);
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let frame = 0;
+    function paintProgress() {
+      const max = root.scrollHeight - window.innerHeight;
+      root.style.setProperty('--p', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+      frame = 0;
+    }
+    window.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(paintProgress);
+    }, { passive: true });
+
+    if (!reduce && matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.project').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    const CMD = '/build project: “Family Website”';
+    const chat = document.getElementById('chat');
+    const typed = document.getElementById('typed');
+    const msgs = [...document.querySelectorAll('#feed .msg')];
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    async function runDemo() {
+      if (reduce) {
+        msgs.forEach(m => m.classList.add('in'));
+        chat.classList.add('done');
+        return;
+      }
+      chat.classList.add('typing');
+      for (const ch of CMD) {
+        typed.textContent += ch;
+        await wait(44 + Math.random() * 40);
+      }
+      await wait(420);
+      typed.textContent = '';
+      msgs[0].classList.add('in');
+      await wait(520);
+      msgs[1].classList.add('in');
+      await wait(640);
+      msgs[2].classList.add('in');
+      chat.classList.remove('typing');
+      chat.classList.add('done');
+    }
+    runDemo();
   </script>
 </body>
 </html>
