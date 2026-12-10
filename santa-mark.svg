@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
   <title id="title">Santa monogram</title>
   <defs>
-    <linearGradient id="bg" x1="14" y1="10" x2="88" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#17232b"/><stop offset="1" stop-color="#0c1118"/></linearGradient>
-    <linearGradient id="stroke" x1="25" y1="27" x2="76" y2="77" gradientUnits="userSpaceOnUse"><stop stop-color="#e1ff9b"/><stop offset=".52" stop-color="#c8f169"/><stop offset="1" stop-color="#75e6d1"/></linearGradient>
+    <linearGradient id="bg" x1="14" y1="10" x2="88" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#221D42"/><stop offset="1" stop-color="#0B0917"/></linearGradient>
+    <linearGradient id="stroke" x1="25" y1="27" x2="76" y2="77" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC772"/><stop offset="1" stop-color="#FFB54A"/></linearGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
   </defs>
-  <rect x="3" y="3" width="94" height="94" rx="27" fill="url(#bg)" stroke="#c8f169" stroke-opacity=".34" stroke-width="2"/>
-  <path d="M67 29H45c-9 0-15 5-15 12 0 6 4 10 14 13l13 4c10 3 14 7 14 14 0 8-7 13-17 13H32" fill="none" stroke="#0a0d12" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
+  <rect x="3" y="3" width="94" height="94" rx="27" fill="url(#bg)" stroke="#FFB54A" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M67 29H45c-9 0-15 5-15 12 0 6 4 10 14 13l13 4c10 3 14 7 14 14 0 8-7 13-17 13H32" fill="none" stroke="#0F0D1A" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"/>
   <path d="M67 29H45c-9 0-15 5-15 12 0 6 4 10 14 13l13 4c10 3 14 7 14 14 0 8-7 13-17 13H32" fill="none" stroke="url(#stroke)" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" filter="url(#glow)"/>
-  <path d="m70 23 8 8-8 8" fill="none" stroke="#75e6d1" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-  <circle cx="77" cy="75" r="3" fill="#c8f169"/>
+  <path d="m70 23 8 8-8 8" fill="none" stroke="#7CE3C0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="77" cy="75" r="3" fill="#7CE3C0"/>
 </svg>
