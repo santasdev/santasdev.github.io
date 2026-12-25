@@ -1,623 +1,194 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0F0D1A">
-  <meta name="description" content="Santa — web developer and Discord bot builder. Websites and community bots, built to be used.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFB54A'/%3E%3Cpath d='M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5' fill='none' stroke='%230F0D1A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>Santa — Web Developer & Discord Bot Builder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cairo:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <script>document.documentElement.classList.add('js')</script>
-  <style>
-    :root{
-      --ink:#0F0D1A;
-      --deep:#0B0917;
-      --dusk:#181431;
-      --dusk-2:#221D42;
-      --paper:#F2EEE6;
-      --body-text:#D9D5EA;
-      --muted:#9F9AC0;
-      --ember:#FFB54A;
-      --ember-hi:#FFC772;
-      --mint:#7CE3C0;
-      --lilac:#A9A4F0;
-      --line:rgb(242 238 230 / .11);
-      --line-strong:rgb(242 238 230 / .24);
-      --display:'Bricolage Grotesque','Cairo',system-ui,sans-serif;
-      --body:'Cairo',system-ui,sans-serif;
-      --code:'JetBrains Mono',ui-monospace,monospace;
-      --ease:cubic-bezier(.2,.7,.2,1);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Omar Galal (Santa) — Web Developer & Software Engineer</title>
+<meta name="description" content="Omar Mohamed Galal builds websites and Discord bots, including the Fract moderation bot.">
+<meta property="og:title" content="Omar Galal — Web Developer & Software Engineer">
+<meta property="og:image" content="https://santasdev.github.io/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap">
+<style>
+:root{--bg:#000;--fg:#fff;--mute:#a3a3a3;--line:#2b2b2b;--acc:#ff4f00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 Inter,'IBM Plex Sans Arabic',Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;min-height:64px}
+nav a{text-decoration:none}nav .name{font-weight:800;margin-inline-end:auto}
+button,.btn{font:inherit;cursor:pointer;background:none;color:var(--fg);border:1px solid var(--fg);padding:10px 18px;text-decoration:none;display:inline-block}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#000;font-weight:700}
+h1{font-size:clamp(3rem,11vw,9rem);line-height:.95;letter-spacing:-.05em;font-weight:800;padding-block:clamp(48px,9vw,120px) 32px}
+h1 span{color:var(--acc)}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{letter-spacing:0;line-height:1.3}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:24px;border-top:1px solid var(--line);padding-block:40px}
+h2{font-size:1rem;font-weight:500;color:var(--mute)}
+h3{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em}
+.lead{font-size:clamp(1.25rem,2.4vw,1.8rem);max-width:30ch;line-height:1.45}
+form{display:flex;border:1px solid var(--fg);margin-top:28px;direction:ltr}
+form input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:500 1.1rem ui-monospace,monospace;padding:16px}
+form button{border-width:0 0 0 1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;direction:ltr}
+.chips button{border-color:var(--line);font-family:ui-monospace,monospace;font-size:.9rem;padding:6px 12px}
+#msg{min-height:1.6em;color:var(--mute);margin-top:8px}
+.shot{width:100%;height:auto;display:block;border:1px solid var(--line);margin-bottom:24px}
+p.text{color:var(--mute);max-width:56ch;margin-block:12px 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-block:20px}
+.stats div{padding:16px 0}.stats b{display:block;font-size:2.5rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mute)}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;background:var(--ink)}
-    body{margin:0;background:var(--ink);color:var(--paper);font:400 1.0625rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
-    img{display:block;max-width:100%}
-    a{color:inherit}
-    button{font:inherit;color:inherit}
-    p,dl,ul{margin:0}
-    [id]{scroll-margin-top:96px}
-    :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:6px}
-
-    h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
-    h1{font-size:clamp(2.75rem,6.6vw,5.5rem);line-height:1.02;letter-spacing:-.045em;font-weight:700}
-    h2{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.035em;font-weight:700}
-    h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;font-weight:650}
-    p{text-wrap:pretty}
-    :lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) .brand-word{letter-spacing:0}
-
-    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
-    .skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:70;padding:10px 14px;border-radius:10px;background:var(--ember);color:#1A1204;font-weight:600;text-decoration:none}
-    .skip:focus{top:12px}
-
-    .progress{position:fixed;inset-inline:0;top:0;height:2px;z-index:40;background:linear-gradient(90deg,var(--ember),var(--mint));transform-origin:left center;transform:scaleX(var(--p,0))}
-    [dir="rtl"] .progress{transform-origin:right center}
-
-    /* Header */
-    .topbar{position:sticky;top:0;z-index:30;background:rgb(15 13 26 / .74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-block-end:1px solid var(--line)}
-    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none}
-    .brand-mark{width:32px;height:32px;flex:none}
-    .brand-dot{color:var(--ember)}
-    .nav-links{display:flex;gap:30px}
-    .nav-links a{position:relative;padding-block:6px;color:var(--body-text);text-decoration:none;font-size:.9375rem}
-    .nav-links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
-    [dir="rtl"] .nav-links a::after{transform-origin:right center}
-    .nav-links a:hover{color:var(--paper)}
-    .nav-links a:hover::after{transform:scaleX(1)}
-    .nav-actions{display:flex;align-items:center;gap:12px}
-    .lang{padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;font-size:.875rem;font-weight:600;cursor:pointer;transition:border-color .25s,color .25s,background-color .25s}
-    .lang:hover{border-color:var(--ember);color:var(--ember)}
-    .menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:12px;background:transparent;cursor:pointer}
-    .menu-btn svg{width:20px;height:20px}
-
-    /* Hero */
-    .hero{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(56px,8vw,112px) clamp(72px,10vw,124px)}
-    .hero::before{content:"";position:absolute;z-index:-1;width:min(820px,110vw);aspect-ratio:1;top:-220px;inset-inline-end:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 181 74 / .17),transparent)}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(40px,6vw,96px);align-items:center}
-    .status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;color:var(--body-text);background:rgb(34 29 66 / .5)}
-    .status-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
-    .status-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);animation:ping 2.4s var(--ease) infinite}
-    @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
-    .hero h1{margin-block:26px 22px}
-    .hero-desc{max-width:32em;font-size:1.1875rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:36px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:12px;font:600 .9375rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background-color .25s,border-color .25s,color .25s}
-    .btn:hover{transform:translateY(-2px)}
-    .btn:active{transform:translateY(0) scale(.98)}
-    .btn-primary{background:var(--ember);color:#1A1204}
-    .btn-primary:hover{background:var(--ember-hi)}
-    .btn-ghost{border-color:var(--line-strong);color:var(--paper);background:transparent}
-    .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
-
-    /* Chat demo (hero) */
-    .chat{position:relative;background:var(--dusk);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgb(0 0 0 / .85)}
-    .chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-block-end:1px solid var(--line);font-weight:600;font-size:.9375rem}
-    .live{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:500;color:var(--muted)}
-    .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
-    .feed{display:flex;flex-direction:column;gap:18px;min-height:340px;padding:22px 18px}
-    .msg{display:flex;gap:12px;align-items:flex-start}
-    .js .msg{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-    .js .msg.in{opacity:1;transform:none}
-    .avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:.8125rem;font-weight:700}
-    .avatar-you{background:var(--lilac);color:#1A1530}
-    .avatar-bot{background:var(--ember);color:#1A1204}
-    .avatar-bot svg{width:20px;height:20px}
-    .msg-head{display:flex;align-items:center;gap:8px;font-size:.875rem}
-    .msg-name{font-weight:700}
-    .bot-tag{padding:3px 6px;border-radius:5px;background:var(--dusk-2);color:var(--lilac);font:500 .6875rem/1 var(--code)}
-    .msg-body{margin-block-start:4px;font-size:.9375rem;color:var(--body-text)}
-    .cmd{padding:2px 7px;border-radius:6px;background:rgb(124 227 192 / .1);color:var(--mint);font:500 .8125rem/1.5 var(--code);text-decoration:none}
-    .cmd:hover{background:rgb(124 227 192 / .2)}
-    .embed{max-width:380px;margin-block-start:10px;padding:14px 16px;border-radius:10px;background:var(--deep);border-inline-start:3px solid var(--ember)}
-    .embed-title{font-family:var(--display);font-weight:650;font-size:1.0625rem}
-    .embed-desc{margin-block-start:4px;font-size:.875rem;color:var(--muted)}
-    .embed-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block-start:12px}
-    .embed-fields dt{font-size:.75rem;color:var(--muted)}
-    .embed-fields dd{margin:2px 0 0;font-size:.875rem;color:var(--paper)}
-    .composer{display:flex;align-items:center;min-height:52px;margin:0 16px 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);font:400 .875rem/1.5 var(--code);color:var(--body-text)}
-    .caret{display:inline-block;width:2px;height:1.15em;margin-inline-start:2px;background:var(--ember)}
-    .chat.typing .caret{animation:blink 1s steps(1) infinite}
-    .chat.done .caret{display:none}
-    @keyframes blink{50%{opacity:0}}
-
-    /* Sections */
-    .section{padding-block:clamp(84px,11vw,132px)}
-    .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-block-end:clamp(40px,5vw,64px)}
-    .section-head p{max-width:34ch;color:var(--muted)}
-
-    /* About */
-    .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
-    .about-intro{margin-block-start:20px;max-width:30em;color:var(--muted)}
-    .about-copy{max-width:34em;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.6;color:var(--body-text)}
-    .about-copy strong{color:var(--paper);font-weight:700}
-    .chips-title{margin-block:40px 14px;font:600 1rem/1.4 var(--body);color:var(--muted)}
-    .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-    .chips li{padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.9375rem}
-
-    /* Work */
-    .work{background:var(--deep)}
-    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .project{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:var(--dusk);border:1px solid var(--line);border-radius:20px;transition:transform .45s var(--ease),border-color .35s}
-    .project:hover,.project:focus-within{transform:translateY(-4px);border-color:rgb(255 181 74 / .42)}
-    .project::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgb(255 181 74 / .13),transparent 62%);transition:opacity .35s}
-    .project:hover::after{opacity:1}
-    .project.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-    .project-preview{position:relative;isolation:isolate;display:grid;place-items:center;min-height:240px;padding:30px;overflow:hidden;background:radial-gradient(ellipse at 28% 18%,var(--tint,transparent),transparent 64%),var(--dusk-2);border-block-end:1px solid var(--line)}
-    .project.featured .project-preview{min-height:360px;border-block-end:0;border-inline-end:1px solid var(--line)}
-    .project-shot{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center}
-    .mock{position:relative;z-index:0;width:min(100%,340px);padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--deep);box-shadow:0 24px 50px -24px rgb(0 0 0 / .75)}
-    .log-row{display:flex;align-items:center;gap:10px;padding:10px 6px;border-block-end:1px solid var(--line);font-size:.875rem;color:var(--body-text)}
-    .log-row:last-child{border-block-end:0}
-    .log-row time{margin-inline-start:auto;font-size:.75rem;color:var(--muted)}
-    .tick{width:8px;height:8px;flex:none;border-radius:50%}
-    .tick.warn{background:var(--ember)}
-    .tick.ok{background:var(--mint)}
-    .tick.info{background:var(--lilac)}
-    .bar{display:flex;gap:6px;margin-block-end:12px}
-    .bar i{width:8px;height:8px;border-radius:50%;background:var(--dusk-2)}
-    .site-hero{height:96px;border-radius:10px;background:linear-gradient(125deg,#4A3A78,#231D45)}
-    .site-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-block-start:10px}
-    .site-row span{height:54px;border-radius:8px;background:var(--dusk-2)}
-    .bot-head{display:flex;align-items:center;gap:10px;font-weight:700}
-    .crescent{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ember);color:#1A1204;font-size:1rem}
-    .bubble{margin-block-start:10px;padding:10px 12px;border-radius:12px;background:var(--dusk-2);font-size:1rem;color:var(--paper)}
-    .bubble-note{margin-block-start:6px;font-size:.75rem;color:var(--muted)}
-    .project-body{display:flex;flex:1;flex-direction:column;gap:12px;padding:26px 28px 28px}
-    .project.featured .project-body{justify-content:center;padding:40px}
-    .project-kind{font-size:.875rem;font-weight:600;color:var(--ember)}
-    .project h3{font-size:1.625rem}
-    .project.featured h3{font-size:clamp(2rem,3.4vw,2.75rem)}
-    .project-desc{max-width:38ch;font-size:.9375rem;color:var(--muted)}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-block-start:6px;padding:0}
-    .tags li{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:500 .75rem/1 var(--code);color:var(--body-text)}
-
-    /* Toolkit */
-    .commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .commands > div{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--dusk);transition:transform .35s var(--ease),border-color .3s}
-    .commands > div:hover{transform:translateY(-3px);border-color:rgb(124 227 192 / .45)}
-    .commands dt code{font:500 1.125rem/1.3 var(--code);color:var(--mint)}
-    .commands dd{margin:12px 0 0;color:var(--muted)}
-
-    /* Contact */
-    .contact-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:40px;overflow:hidden;padding:clamp(32px,5vw,64px);border:1px solid var(--line);border-radius:28px;background:var(--dusk)}
-    .contact-panel::before{content:"";position:absolute;z-index:-1;width:520px;aspect-ratio:1;top:-260px;inset-inline-end:-180px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 181 74 / .18),transparent)}
-    .contact-panel p{margin-block-start:16px;max-width:40ch;color:var(--muted)}
-    .contact-actions{display:grid;gap:12px}
-    .contact-actions .btn{width:100%}
-    .handle{margin-block-start:6px;font-size:.9375rem;color:var(--body-text)}
-    .handle-val{font-family:var(--code);color:var(--lilac)}
-
-    /* Footer */
-    .footer{padding-block:32px;border-block-start:1px solid var(--line);font-size:.875rem;color:var(--muted)}
-    .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-
-    /* Toast */
-    .toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;z-index:60;padding:12px 18px;border-radius:12px;background:var(--ember);color:#1A1204;font-size:.9375rem;font-weight:600;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-
-    /* Responsive */
-    @media (max-width:960px){
-      .hero-grid,.about-grid,.contact-panel{grid-template-columns:minmax(0,1fr)}
-      .project.featured{grid-template-columns:minmax(0,1fr)}
-      .project.featured .project-preview{min-height:280px;border-inline-end:0;border-block-end:1px solid var(--line)}
-      .chat{max-width:560px}
-    }
-    @media (max-width:760px){
-      .nav-links{display:none;position:absolute;top:72px;inset-inline:0;flex-direction:column;gap:4px;padding:16px 24px 24px;background:var(--ink);border-block-end:1px solid var(--line)}
-      .nav-links.open{display:flex}
-      .nav-links a{padding:12px 0}
-      .menu-btn{display:inline-flex}
-      .work-grid,.commands{grid-template-columns:minmax(0,1fr)}
-      .project.featured .project-body{padding:28px}
-    }
-    @media (max-width:640px){
-      .wrap{width:min(100% - 40px,560px)}
-      .embed-fields{grid-template-columns:1fr}
-      .feed{padding:18px 14px;min-height:0}
-      .composer{margin:0 12px 12px}
-    }
-
-    @media (prefers-reduced-motion:reduce){
-      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-      .js .msg{opacity:1;transform:none}
-    }
-  </style>
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:9}
+header{background:#000c;backdrop-filter:blur(12px)}
+.intro{position:fixed;inset:0;z-index:20;background:var(--acc);color:#000;display:grid;place-items:center;font-size:clamp(3rem,12vw,10rem);font-weight:800;animation:up .7s 1s cubic-bezier(.8,0,.2,1) forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-101%);visibility:hidden}}
+#top>h1{min-height:82vh;display:flex;flex-direction:column;justify-content:center;font-size:clamp(3.2rem,12vw,10rem)}
+.w{display:inline-block;transform-origin:left bottom;animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*90ms + 1.3s)}
+@keyframes rise{from{opacity:0;transform:translateY(100%) rotate(8deg)}}
+.marquee{overflow:hidden;direction:ltr;background:var(--acc);color:#000;font-weight:800;font-size:clamp(2rem,6vw,4.5rem);white-space:nowrap;transform:rotate(-2deg) scale(1.03);margin-block:40px}
+.marquee div{display:inline-block;will-change:transform}
+.say{height:230vh}.say>div{position:sticky;top:0;height:100vh;display:grid;place-content:center}
+.say p{font-size:clamp(2.2rem,6.5vw,5.5rem);font-weight:800;line-height:1.3;width:min(1100px,100vw - 40px)}
+.say .w{animation:none;opacity:.12;transition:opacity .25s,color .25s}.say .w.on{opacity:1}.say .w.now{color:var(--acc)}
+.hs{height:320vh}.hs>div{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.track{display:flex;gap:24px;width:max-content;padding-inline:max(20px,8vw);will-change:transform}
+.card{width:min(70vw,420px);height:min(56vh,460px);border:1px solid var(--line);background:#0a0a0a;padding:32px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,color .3s}
+.card:hover{background:var(--acc);color:#000}
+.card i{width:120px;height:120px;border:3px solid;animation:spin 9s linear infinite}
+.card:nth-child(2) i{border-radius:50%;border-style:dashed}.card:nth-child(3) i{clip-path:polygon(50% 0,100% 100%,0 100%);background:currentColor}
+.card:nth-child(4) i{border-radius:40% 60% 60% 40%}.card:nth-child(5) i{transform:rotate(45deg);border-width:14px}
+@keyframes spin{to{rotate:360deg}}
+.card b{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1}
+.shot{transform:perspective(1200px) rotateX(calc(var(--t,0)*32deg)) scale(calc(1 - var(--t,0)*.15));transform-origin:50% 100%}
+.rv{opacity:0;translate:0 70px;transition:opacity .8s,translate .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;translate:none}
+.cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px;border:2px solid var(--acc);border-radius:50%;pointer-events:none;z-index:10;transition:scale .2s}.cur.big{scale:2.2;background:#ff4f0033}
+@media(hover:none){.cur{display:none}}
+@media(max-width:500px){nav a[href="#about"]{display:none}nav{gap:14px}nav button{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.intro,.cur,canvas#bg{display:none}.w,.card i{animation:none}.rv{opacity:1;translate:none}.say,.hs{height:auto}.say>div,.hs>div{position:static;height:auto;padding-block:60px}.say .w{opacity:1}.track{flex-wrap:wrap;width:auto}.shot{transform:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="mark" viewBox="0 0 32 32">
-      <rect width="32" height="32" rx="9" fill="#FFB54A"/>
-      <path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#0F0D1A" stroke-width="2.6" stroke-linecap="round"/>
-    </symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#home">
-        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
-        <span class="brand-word" translate="no">Santa<span class="brand-dot">.</span></span>
-      </a>
-
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#about" data-i18n="nav_about">About</a>
-        <a href="#work" data-i18n="nav_work">Work</a>
-        <a href="#toolkit" data-i18n="nav_toolkit">Toolkit</a>
-        <a href="#contact" data-i18n="nav_contact">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="lang" id="langBtn" type="button" lang="ar">عربي</button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="status">Available for new projects</span></p>
-          <h1 data-i18n="hero_title">Websites and Discord bots, built to be used.</h1>
-          <p class="hero-desc" data-i18n="hero_desc">I’m Santa, a web developer and Discord bot builder. I turn ideas into fast, polished websites and bots that people actually enjoy using.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#work" data-i18n="cta_work">Explore My Work</a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Let’s Talk</a>
-          </div>
-        </div>
-
-        <div class="chat" id="chat" dir="ltr">
-          <div class="chat-head">
-            <span class="chan"># lets-build</span>
-            <span class="live">Online</span>
-          </div>
-          <div class="feed" id="feed">
-            <div class="msg">
-              <span class="avatar avatar-you" aria-hidden="true">Y</span>
-              <div>
-                <div class="msg-head"><span class="msg-name">You</span></div>
-                <p class="msg-body"><span class="cmd">/build</span> project: “Family Website”</p>
-              </div>
-            </div>
-            <div class="msg">
-              <span class="avatar avatar-bot" aria-hidden="true">
-                <svg viewBox="0 0 32 32"><path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#1A1204" stroke-width="3" stroke-linecap="round"/></svg>
-              </span>
-              <div>
-                <div class="msg-head"><span class="msg-name">Santa</span><span class="bot-tag">BOT</span></div>
-                <div class="embed">
-                  <p class="embed-title">Family Website</p>
-                  <p class="embed-desc">A custom site built around a family’s identity, story, and community.</p>
-                  <dl class="embed-fields">
-                    <div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div>
-                    <div><dt>Status</dt><dd>Shipped</dd></div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-            <div class="msg">
-              <span class="avatar avatar-bot" aria-hidden="true">
-                <svg viewBox="0 0 32 32"><path d="M20.5 11.5C19.9 10.2 18.6 9.4 16.9 9.4 14.7 9.4 13.2 10.5 13.2 12.2 13.2 16.3 21.4 14.2 21.4 18.6 21.4 20.5 19.8 21.7 17.4 21.7 15.4 21.7 13.9 20.9 13.2 19.5" fill="none" stroke="#1A1204" stroke-width="3" stroke-linecap="round"/></svg>
-              </span>
-              <div>
-                <div class="msg-head"><span class="msg-name">Santa</span><span class="bot-tag">BOT</span></div>
-                <p class="msg-body">Want one like this for your community? Try <a class="cmd" href="#contact">/hire</a></p>
-              </div>
-            </div>
-          </div>
-          <div class="composer" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="wrap about-grid">
-        <div>
-          <h2 data-i18n="about_title">Code with Purpose.</h2>
-          <p class="about-intro" data-i18n="about_intro">I care about the small details that make a product easier and more enjoyable to use.</p>
-        </div>
-        <div>
-          <p class="about-copy" data-i18n-html="about_body">I love building things that solve real problems, from <strong>modern websites</strong> to <strong>smart Discord bots</strong> that help communities stay organized and engaged. I balance visual craft with performance, and treat every project as a chance to make something worth using.</p>
-          <h3 class="chips-title" data-i18n="build_title">What I build</h3>
-          <ul class="chips">
-            <li data-i18n="chip_web">Websites</li>
-            <li data-i18n="chip_bots">Discord bots</li>
-            <li data-i18n="chip_mod">Moderation tools</li>
-            <li data-i18n="chip_comm">Community tools</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 data-i18n="work_title">Ideas, Made Real.</h2>
-          <p data-i18n="work_intro">A glimpse of what I can build for your next project.</p>
-        </header>
-
-        <div class="work-grid">
-          <article class="project featured" style="--tint:rgb(124 227 192 / .16)">
-            <div class="project-preview">
-              <img class="project-shot" src="assets/FRACT.png" alt="FRACT Bot in a server" width="1200" height="750" loading="lazy" onerror="this.remove()">
-              <div class="mock" aria-hidden="true">
-                <div class="log-row"><i class="tick warn"></i><span>Invite link removed</span><time>now</time></div>
-                <div class="log-row"><i class="tick ok"></i><span>Role assigned to new member</span><time>2m</time></div>
-                <div class="log-row"><i class="tick info"></i><span>Message flagged for review</span><time>8m</time></div>
-                <div class="log-row"><i class="tick warn"></i><span>Repeated mentions blocked</span><time>14m</time></div>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-kind" data-i18n="spacex_kind">Discord / Moderation bot</p>
-              <h3>FRACT Bot</h3>
-              <p class="project-desc" data-i18n="spacex_desc">A Discord moderation bot built to keep server management clear, consistent, and under control.</p>
-              <ul class="tags"><li translate="no">Discord.js</li><li>Moderation</li><li>Automation</li></ul>
-            </div>
-          </article>
-
-          <article class="project featured" style="--tint:rgb(169 164 240 / .2)">
-            <div class="project-preview">
-              <img class="project-shot" src="assets/hw.png" alt="Family Website project preview" width="1200" height="750" loading="lazy" onerror="this.remove()">
-              <div class="mock mock-site" aria-hidden="true">
-                <div class="bar"><i></i><i></i><i></i></div>
-                <div class="site-hero"></div>
-                <div class="site-row"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="project-body">
-              <p class="project-kind" data-i18n="fam_kind">Web / Community</p>
-              <h3>Family Website</h3>
-              <p class="project-desc" data-i18n="fam_desc">A custom website shaped around a family’s identity, story, and community.</p>
-              <ul class="tags"><li>Web design</li><li>Responsive</li><li>Community</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="toolkit">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 data-i18n="tk_title">My Everyday Toolkit.</h2>
-          <p data-i18n="tk_intro">I choose the right tool for the problem and focus on a smooth end-to-end experience.</p>
-        </header>
-        <dl class="commands">
-          <div><dt><code>/html-css</code></dt><dd data-i18n="tk_html">Responsive interfaces, considered details</dd></div>
-          <div><dt><code>/javascript</code></dt><dd data-i18n="tk_js">Fast interactions, clear logic</dd></div>
-          <div><dt><code>/node-js</code></dt><dd data-i18n="tk_node">Efficient services and tools</dd></div>
-          <div><dt><code>/discord-js</code></dt><dd data-i18n="tk_discord">Custom bots and community experiences</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="contact-panel">
-          <div>
-            <h2 data-i18n="contact_title">Have an Idea?</h2>
-            <p data-i18n="contact_body">Need a website or a Discord bot for your community? Tell me what you’re thinking and let’s get started.</p>
-          </div>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:santos.dev.g11@gmail.com?subject=Project%20inquiry%20for%20Santa" data-i18n="btn_email">Email Me</a>
-            <button class="btn btn-ghost" id="copyDiscord" type="button" data-i18n="btn_copy">Copy Discord Handle</button>
-            <p class="handle"><span data-i18n="discord_label">Discord</span>: <span class="handle-val" translate="no">_s25</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#home">
-        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
-        <span class="brand-word" translate="no">Santa<span class="brand-dot">.</span></span>
-      </a>
-      <p data-i18n="footer_note">Made with focus and a little coffee.</p>
-      <p>© <span id="year"></span> Santa</p>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const DICT = {
-      en: {
-        title: 'Santa — Web Developer & Discord Bot Builder',
-        skip: 'Skip to content',
-        lang_btn: 'عربي',
-        lang_aria: 'Switch language to Arabic',
-        menu_open: 'Open menu',
-        menu_close: 'Close menu',
-        nav_about: 'About', nav_work: 'Work', nav_toolkit: 'Toolkit', nav_contact: 'Contact',
-        status: 'Available for new projects',
-        hero_title: 'Websites and Discord bots, built to be used.',
-        hero_desc: 'I’m Santa, a web developer and Discord bot builder. I turn ideas into fast, polished websites and bots that people actually enjoy using.',
-        cta_work: 'Explore My Work', cta_contact: 'Let’s Talk',
-        about_title: 'Code with Purpose.',
-        about_intro: 'I care about the small details that make a product easier and more enjoyable to use.',
-        about_body: 'I love building things that solve real problems, from <strong>modern websites</strong> to <strong>smart Discord bots</strong> that help communities stay organized and engaged. I balance visual craft with performance, and treat every project as a chance to make something worth using.',
-        build_title: 'What I build',
-        chip_web: 'Websites', chip_bots: 'Discord bots', chip_mod: 'Moderation tools', chip_comm: 'Community tools',
-        work_title: 'Ideas, Made Real.',
-        work_intro: 'A glimpse of what I can build for your next project.',
-        spacex_kind: 'Discord / Moderation bot',
-        spacex_desc: 'A Discord moderation bot built to keep server management clear, consistent, and under control.',
-        fam_kind: 'Web / Community',
-        fam_desc: 'A custom website shaped around a family’s identity, story, and community.',
-        taq_kind: 'Discord / Islamic bot',
-        taq_desc: 'An Islamic Discord bot designed to bring faith-focused tools into the community experience.',
-        tk_title: 'My Everyday Toolkit.',
-        tk_intro: 'I choose the right tool for the problem and focus on a smooth end-to-end experience.',
-        tk_html: 'Responsive interfaces, considered details',
-        tk_js: 'Fast interactions, clear logic',
-        tk_node: 'Efficient services and tools',
-        tk_discord: 'Custom bots and community experiences',
-        contact_title: 'Have an Idea?',
-        contact_body: 'Need a website or a Discord bot for your community? Tell me what you’re thinking and let’s get started.',
-        btn_email: 'Email Me', btn_copy: 'Copy Discord Handle', discord_label: 'Discord',
-        toast_ok: 'Copied _s25', toast_fail: 'Couldn’t copy. The handle is _s25',
-        footer_note: 'Made with focus and a little coffee.'
-      },
-      ar: {
-        title: 'Santa — مطور ويب وبوتات Discord',
-        skip: 'تخطي إلى المحتوى',
-        lang_btn: 'English',
-        lang_aria: 'التبديل إلى الإنجليزية',
-        menu_open: 'فتح القائمة',
-        menu_close: 'إغلاق القائمة',
-        nav_about: 'عني', nav_work: 'أعمالي', nav_toolkit: 'أدواتي', nav_contact: 'تواصل',
-        status: 'متاح لمشاريع جديدة',
-        hero_title: 'مواقع وبوتات Discord، مبنية لتُستخدم فعلًا.',
-        hero_desc: 'أنا Santa، مطور ويب وبوتات Discord. أحوّل الأفكار إلى مواقع وبوتات سريعة ومصقولة يستمتع الناس باستخدامها.',
-        cta_work: 'شوف شغلي', cta_contact: 'خلينا نتكلم',
-        about_title: 'كود له غرض.',
-        about_intro: 'أهتم بالتفاصيل الصغيرة التي تجعل المنتج أسهل وأجمل في الاستخدام.',
-        about_body: 'أحب بناء الأشياء التي تحل مشكلة فعلية، من <strong>مواقع ويب عصرية</strong> إلى <strong>بوتات Discord ذكية</strong> تساعد المجتمعات على التنظيم والتفاعل. أوازن بين الشكل والأداء، وأتعامل مع كل مشروع كفرصة لصنع شيء يستحق الاستخدام.',
-        build_title: 'أبني',
-        chip_web: 'مواقع ويب', chip_bots: 'بوتات Discord', chip_mod: 'أدوات إشراف', chip_comm: 'أدوات للمجتمعات',
-        work_title: 'أفكار تتحول لمنتجات.',
-        work_intro: 'نماذج لما أقدر أبنيه لمشروعك القادم.',
-        spacex_kind: 'بوت Discord للإشراف',
-        spacex_desc: 'بوت إشراف على Discord مصمم ليجعل إدارة السيرفر واضحة ومتسقة ومحكومة.',
-        fam_kind: 'ويب / مجتمع',
-        fam_desc: 'موقع مخصص يعكس هوية العائلة وقصتها ومجتمعها.',
-        taq_kind: 'بوت Discord إسلامي',
-        taq_desc: 'بوت Discord إسلامي يقدم أدوات تخدم الإيمان داخل تجربة المجتمع.',
-        tk_title: 'أدواتي اليومية.',
-        tk_intro: 'أختار الأداة المناسبة للمشكلة، وأركز على تجربة سلسة من البداية للنهاية.',
-        tk_html: 'واجهات متجاوبة وتفاصيل دقيقة',
-        tk_js: 'تفاعلات سريعة ومنطق واضح',
-        tk_node: 'خدمات وأدوات تعمل بكفاءة',
-        tk_discord: 'بوتات وتجارب مجتمعية مخصصة',
-        contact_title: 'عندك فكرة؟',
-        contact_body: 'سواء محتاج موقع أو بوت Discord لمجتمعك، ابعتلي تفاصيل فكرتك ونبدأ.',
-        btn_email: 'ابعتلي إيميل', btn_copy: 'انسخ اسم Discord', discord_label: 'Discord',
-        toast_ok: 'تم نسخ _s25', toast_fail: 'تعذّر النسخ. الاسم هو _s25',
-        footer_note: 'صُنع بتركيز وقليل من القهوة.'
-      }
-    };
-
-    const root = document.documentElement;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const langBtn = document.getElementById('langBtn');
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    const toastEl = document.getElementById('toast');
-    let current = 'en';
-    let toastTimer;
-
-    function setMenu(open) {
-      navLinks.classList.toggle('open', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? DICT[current].menu_close : DICT[current].menu_open);
-    }
-
-    function setLang(lang) {
-      const d = DICT[lang];
-      current = lang;
-      root.lang = lang;
-      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.title = d.title;
-      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = d[el.dataset.i18n]; });
-      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });
-      langBtn.textContent = d.lang_btn;
-      langBtn.lang = lang === 'ar' ? 'en' : 'ar';
-      langBtn.setAttribute('aria-label', d.lang_aria);
-      setMenu(navLinks.classList.contains('open'));
-      try { localStorage.setItem('santa-lang', lang); } catch (e) {}
-    }
-
-    let saved = null;
-    try { saved = localStorage.getItem('santa-lang'); } catch (e) {}
-    const browserWantsArabic = (navigator.languages || [navigator.language]).some(l => /^ar/i.test(l));
-    setLang(saved === 'ar' || saved === 'en' ? saved : (browserWantsArabic ? 'ar' : 'en'));
-
-    langBtn.addEventListener('click', () => setLang(current === 'en' ? 'ar' : 'en'));
-    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
-    navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        setMenu(false);
-        menuBtn.focus();
-      }
-    });
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
-    }
-
-    document.getElementById('copyDiscord').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('_s25');
-        showToast(DICT[current].toast_ok);
-      } catch (err) {
-        showToast(DICT[current].toast_fail);
-      }
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    let frame = 0;
-    function paintProgress() {
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty('--p', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
-      frame = 0;
-    }
-    window.addEventListener('scroll', () => {
-      if (!frame) frame = requestAnimationFrame(paintProgress);
-    }, { passive: true });
-
-    if (!reduce && matchMedia('(pointer: fine)').matches) {
-      document.querySelectorAll('.project').forEach(card => {
-        card.addEventListener('pointermove', e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-    }
-
-    const CMD = '/build project: “Family Website”';
-    const chat = document.getElementById('chat');
-    const typed = document.getElementById('typed');
-    const msgs = [...document.querySelectorAll('#feed .msg')];
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-
-    async function runDemo() {
-      if (reduce) {
-        msgs.forEach(m => m.classList.add('in'));
-        chat.classList.add('done');
-        return;
-      }
-      chat.classList.add('typing');
-      for (const ch of CMD) {
-        typed.textContent += ch;
-        await wait(44 + Math.random() * 40);
-      }
-      await wait(420);
-      typed.textContent = '';
-      msgs[0].classList.add('in');
-      await wait(520);
-      msgs[1].classList.add('in');
-      await wait(640);
-      msgs[2].classList.add('in');
-      chat.classList.remove('typing');
-      chat.classList.add('done');
-    }
-    runDemo();
-  </script>
+<div class="intro" aria-hidden="true">SANTA.</div><div class="bar"></div><canvas id="bg" aria-hidden="true"></canvas><div class="cur" aria-hidden="true"></div>
+<header><nav class="wrap" aria-label="Primary">
+<a class="name" href="#top" translate="no">Omar Galal</a>
+<a href="#work" data-ar="أعمالي">Work</a>
+<a href="#about" data-ar="عني">About</a>
+<a href="#contact" data-ar="تواصل">Contact</a>
+<button id="lang" type="button">عربي</button>
+</nav></header>
+<main class="wrap" id="top">
+<h1 data-ar="مواقع وبوتات <span>شغالة فعلًا.</span>">Websites and bots <span>that ship.</span></h1>
+<section class="row">
+<h2 data-ar="مطور ويب ومهندس برمجيات">Web developer &amp; software engineer</h2>
+<div>
+<p class="lead" data-ar="أنا عمر محمد جلال (Santa). ببني مواقع، وبوتات Discord، ولوحات تحكم.">I’m Omar Mohamed Galal (Santa). I build websites, Discord bots and dashboards.</p>
+<form id="cmd"><input id="in" aria-label="Command" placeholder="Type /work…" autocomplete="off" spellcheck="false"><button>Run</button></form>
+<div class="chips"><button type="button">/work</button><button type="button">/about</button><button type="button">/contact</button><button type="button">/cv</button></div>
+<p id="msg" role="status"></p>
+</div>
+</section>
+<div class="marquee" aria-hidden="true" translate="no"><div></div></div>
+<section class="say"><div><p data-ar="أنا مش بعمل صفحات وخلاص. أنا ببني حاجات الناس تستخدمها وترجعلها تاني.">I don’t just make pages. I build things people use and come back to.</p></div></section>
+<section class="row" id="work">
+<h2 data-ar="بوت إشراف ولوحة تحكم">Moderation bot &amp; dashboard</h2>
+<article>
+<img class="shot" src="assets/fract.jpg" width="1400" height="677" alt="Fract website with a dashboard preview">
+<h3 translate="no">Fract</h3>
+<p class="text" data-ar="بوت Discord للإشراف والسجلات والحماية من الهجمات، بيتظبط من لوحة تحكم، وبيدعم العربي والإنجليزي.">A Discord bot for moderation, logging and raid protection, configured from a web dashboard, in English and Arabic.</p>
+<div class="stats">
+<div><b>31</b><span data-ar="أمر Slash">slash commands</span></div>
+<div><b>11</b><span data-ar="قاعدة AutoMod">AutoMod rules</span></div>
+<div><b>35</b><span data-ar="حدث مسجل">logged events</span></div>
+</div>
+<div class="links">
+<a class="btn main" href="https://fract.sa-1.workers.dev/" data-ar="زور الموقع">Visit website</a>
+<a class="btn" href="https://discord.gg/kq3SEmzJQQ" data-ar="سيرفر Fract">Fract Discord</a>
+</div>
+</article>
+</section>
+<section class="row">
+<h2 data-ar="ويب ومجتمع">Web &amp; community</h2>
+<article>
+<img class="shot" src="assets/family.jpg" width="1400" height="628" loading="lazy" alt="Family website preview">
+<h3 data-ar="موقع العائلة">Family Website</h3>
+<p class="text" data-ar="موقع مخصص يعكس هوية العائلة وقصتها ومجتمعها.">A custom website built around a family’s identity, story and community.</p>
+<a class="btn" href="https://discord.gg/BUnreTWt4z" data-ar="سيرفر العائلة">Family Discord</a>
+</article>
+</section>
+</main>
+<section class="hs" id="about"><div><h3 class="wrap" data-ar="أدواتي">My toolkit</h3><div class="track"><div class="card"><i></i><div><b translate="no">HTML &amp; CSS</b><p data-ar="واجهات متجاوبة">Responsive interfaces</p></div></div><div class="card"><i></i><div><b translate="no">JavaScript</b><p data-ar="تفاعل وحركة">Interaction and motion</p></div></div><div class="card"><i></i><div><b translate="no">Node.js</b><p data-ar="خدمات وأدوات">Services and tools</p></div></div><div class="card"><i></i><div><b translate="no">Discord.js</b><p data-ar="بوتات مخصصة">Custom bots</p></div></div><div class="card"><i></i><div><b translate="no">Dashboards</b><p data-ar="تحكم من الويب">Control from the web</p></div></div></div></div></section>
+<main class="wrap">
+<section class="row" id="contact">
+<h2 data-ar="تواصل">Contact</h2>
+<div>
+<h3 data-ar="عندك فكرة؟">Have an idea?</h3>
+<p class="text">Discord: <span translate="no">_s25</span></p>
+<div class="links">
+<a class="btn main" href="mailto:santos.dev.g11@gmail.com" data-ar="ابعتلي إيميل">Email me</a>
+<a class="btn" href="Omar-Galal-CV.pdf" download data-ar="حمّل الـ CV">Download CV</a>
+<a class="btn" href="https://github.com/santasdev">GitHub</a>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Omar Mohamed Galal</div></footer>
+<script>
+const $=s=>document.querySelector(s),els=[...document.querySelectorAll('[data-ar]')];
+els.forEach(e=>e.dataset.en=e.innerHTML);
+let ar=false;
+function setLang(v){ar=v;const h=document.documentElement;h.lang=v?'ar':'en';h.dir=v?'rtl':'ltr';els.forEach(e=>e.innerHTML=v?e.dataset.ar:e.dataset.en);$('#lang').textContent=v?'English':'عربي';try{localStorage.setItem('lang',h.lang)}catch(e){}}
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved?saved==='ar':/^ar/i.test(navigator.language));
+$('#lang').onclick=()=>setLang(!ar);
+function run(v){const c=v.trim().toLowerCase().replace(/^\//,'');
+if(['work','about','contact'].includes(c)){$('#msg').textContent='';document.getElementById(c).scrollIntoView()}
+else if(c==='cv'){$('a[download]').click()}
+else $('#msg').textContent=ar?'جرّب /work أو /about أو /contact أو /cv':'Try /work, /about, /contact or /cv'}
+$('#cmd').onsubmit=e=>{e.preventDefault();run($('#in').value)};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>run(b.textContent));
+</script>
+<script>
+(()=>{const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function split(){let i=0;all('#top>h1,.say p').forEach(el=>{i=0;(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const x=document.createElement('span');x.className='w';x.style.setProperty('--i',i++);x.textContent=t;f.append(x)});c.replaceWith(f)}else walk(c)})})(el)})}
+split();q('#lang').addEventListener('click',()=>{split();paint()});
+q('.marquee div').textContent='WEBSITES ✦ DISCORD BOTS ✦ DASHBOARDS ✦ '.repeat(6);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.stats'))e.target.querySelectorAll('b').forEach(count)}}),{threshold:.15});
+all('.row>*,.stats').forEach(e=>{e.classList.add('rv');io.observe(e)});
+function count(b){const n=+b.textContent;if(calm)return;const t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/1400));b.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)})(t0)}
+const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+function paint(){q('.bar').style.transform=`scaleX(${scrollY/(document.body.scrollHeight-innerHeight)})`;if(calm)return;
+const w=all('.say .w'),k=Math.floor(prog(q('.say'))*(w.length+2));w.forEach((e,i)=>{e.classList.toggle('on',i<k);e.classList.toggle('now',i===k-1)});
+const tr=q('.track'),max=Math.max(0,tr.scrollWidth-innerWidth),dir=document.documentElement.dir==='rtl'?1:-1;tr.style.transform=`translateX(${dir*max*prog(q('.hs'))}px)`;
+all('.shot').forEach(e=>{const top=e.parentElement.getBoundingClientRect().top;e.style.setProperty('--t',Math.min(1,Math.max(0,(top-innerHeight*.25)/(innerHeight*.75))))});
+const h=q('#top>h1');h.style.translate=`0 ${scrollY*.35}px`;h.style.opacity=Math.max(0,1-scrollY/(innerHeight*.8))}
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+if(calm)return;
+const cv=q('#bg'),g=cv.getContext('2d');let W,H,mx=0,my=0,last=scrollY,speed=0,m=0;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const cube=[];for(let i=0;i<8;i++)cube.push([i&1?1:-1,i&2?1:-1,i&4?1:-1]);
+const octa=[[1.6,0,0],[-1.6,0,0],[0,1.6,0],[0,-1.6,0],[0,0,1.6],[0,0,-1.6]];
+const shapes=Array.from({length:innerWidth<700?8:18},(_,i)=>({v:i%2?cube:octa,len:i%2?4:5.2,x:Math.random(),y:Math.random(),z:.3+Math.random(),r:Math.random()*6}));
+const cur=q('.cur');
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;cur.style.translate=`${e.clientX}px ${e.clientY}px`;cur.classList.toggle('big',!!e.target.closest('a,button,.card'))});
+all('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.3}px ${(e.clientY-r.top-r.height/2)*.4}px`});b.addEventListener('pointerleave',()=>b.style.translate='')});
+(function draw(t){const d=scrollY-last;last=scrollY;speed+=(Math.abs(d)-speed)*.1;
+const md=q('.marquee div');m=(m+1+speed*.6)%(md.offsetWidth/6||1);md.style.transform=`translateX(${-m}px)`;
+g.clearRect(0,0,W,H);shapes.forEach((s,i)=>{const a=(t||0)*.0003*(i%3+1)+s.r+scrollY*.003,b=a*.7+mx,size=18+s.z*34;
+const cx=s.x*W+mx*80*s.z,cy=(((s.y*H-scrollY*s.z*.45)%(H+200))+H+200)%(H+200)-100+my*60*s.z;
+const p=s.v.map(([x,y,z])=>{const x1=x*Math.cos(a)-z*Math.sin(a),z1=x*Math.sin(a)+z*Math.cos(a),y1=y*Math.cos(b)-z1*Math.sin(b),z2=y*Math.sin(b)+z1*Math.cos(b),f=4/(4+z2);return[cx+x1*size*f,cy+y1*size*f]});
+g.strokeStyle=i%3?'rgba(255,255,255,.18)':'rgba(255,79,0,.65)';g.lineWidth=1.5;g.beginPath();
+for(let u=0;u<p.length;u++)for(let v=u+1;v<p.length;v++){const l=Math.hypot(...s.v[u].map((c,k)=>c-s.v[v][k]));if(l<(s.v===cube?2.1:2.3)){g.moveTo(...p[u]);g.lineTo(...p[v])}}g.stroke()});
+requestAnimationFrame(draw)})()})();
+</script>
 </body>
 </html>
